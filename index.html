@@ -6,7 +6,7 @@
   <title>Booking.com Refund — Refund Journey (Res. 6178755449)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,500&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -14,657 +14,595 @@
       theme: {
         extend: {
           fontFamily: {
-            display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+            serif: ['"Source Serif 4"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', '"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
           },
           colors: {
-            surface: {
-              light: '#F8FAFC',
-              dark: '#0B1120',
-            },
-            card: {
-              light: '#FFFFFF',
-              dark: '#111827',
-            },
+            hero: '#0f172a',
+            herodeep: '#111c33',
+            amberwarn: '#d97706',
+            crimson: '#dc2626',
+            emeraldok: '#059669',
           },
         },
       },
     };
   </script>
   <style>
-    /* Subtle grid texture for hero */
-    .hero-grid {
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Subtle dark blueprint / coordinate grid overlay for the hero banner */
+    .hero-grid-bg {
+      background-color: #0f172a;
       background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-      background-size: 36px 36px;
+        linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+        radial-gradient(circle at 82% 18%, rgba(30, 58, 138, 0.35), transparent 55%),
+        linear-gradient(135deg, #0f172a 0%, #111c33 65%, #0c1528 100%);
+      background-size: 36px 36px, 36px 36px, 100% 100%, 100% 100%;
     }
 
-    /* Pulsing crimson status dot */
-    @keyframes pulse-ring {
-      0% { transform: scale(0.95); opacity: 0.9; }
-      70% { transform: scale(2.1); opacity: 0; }
-      100% { transform: scale(2.1); opacity: 0; }
-    }
-    .status-pulse::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: 9999px;
-      background-color: #EF4444;
-      animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
-    }
+    /* Subtle horizontal scrollbar for mobile strips & tables */
+    .thin-scroll::-webkit-scrollbar { height: 6px; width: 6px; }
+    .thin-scroll::-webkit-scrollbar-track { background: transparent; }
+    .thin-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    .dark .thin-scroll::-webkit-scrollbar-thumb { background: #334155; }
 
-    /* Scroll reveal animations respecting reduced motion */
-    .reveal {
-      opacity: 0;
-      transform: translateY(14px);
-      transition: opacity 0.45s ease, transform 0.45s ease;
-    }
-    .reveal.is-visible {
+    /* Tooltip for escalation track dots */
+    .dot-marker:hover .dot-tooltip,
+    .dot-marker:focus-visible .dot-tooltip {
       opacity: 1;
-      transform: translateY(0);
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .reveal { opacity: 1; transform: none; transition: none; }
-      .status-pulse::before { animation: none; opacity: 0; }
+      transform: translate(-50%, 0);
+      pointer-events: auto;
     }
 
-    /* Custom scrollbar for table */
-    .table-scroll::-webkit-scrollbar { height: 6px; }
-    .table-scroll::-webkit-scrollbar-track { background: transparent; }
-    .table-scroll::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 999px; }
-    .dark .table-scroll::-webkit-scrollbar-thumb { background: #334155; }
-
-    /* Print / PDF Stylesheet */
+    /* Clean Print / Save PDF stylesheet */
     @media print {
-      body { background: #FFFFFF !important; color: #0F172A !important; font-size: 10pt; }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-size: 9pt;
+      }
       .no-print { display: none !important; }
-      .print-break-inside-avoid { break-inside: avoid; page-break-inside: avoid; }
-      header, .hero-section { box-shadow: none !important; }
-      .hero-section { background: #0F172A !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 24px !important; }
-      .card-surface { border: 1px solid #CBD5E1 !important; box-shadow: none !important; background: #FFFFFF !important; }
+      .print-break-avoid { break-inside: avoid; page-break-inside: avoid; }
+      .hero-grid-bg {
+        background: #0f172a !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .kpi-overlap { margin-top: 16px !important; }
+      .card-surface {
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+      }
       #timelineView { display: block !important; }
-      #tableView { display: block !important; margin-top: 24px; }
-      .reveal { opacity: 1 !important; transform: none !important; }
-      .sticky { position: static !important; }
+      #tableView { display: block !important; margin-top: 20px; }
+      #emptyState { display: none !important; }
+      .sticky-controls { position: static !important; }
+      .overflow-x-auto { overflow: visible !important; }
+      table { width: 100% !important; min-width: 0 !important; font-size: 8.5pt !important; }
+      tr { break-inside: avoid; page-break-inside: avoid; }
     }
   </style>
 </head>
-<body class="bg-[#F8FAFC] text-[#0F172A] dark:bg-[#0B1120] dark:text-slate-100 font-sans antialiased transition-colors duration-200 selection:bg-blue-600/20 selection:text-blue-900 dark:selection:text-blue-200">
+<body class="bg-[#f8fafc] text-[#0f172a] dark:bg-[#090f1d] dark:text-slate-100 font-sans antialiased transition-colors duration-200 selection:bg-[#0f172a]/15 dark:selection:bg-sky-400/25">
 
-  <!-- Sticky Top Navigation -->
-  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/85 dark:bg-[#0B1120]/85 border-b border-slate-200/80 dark:border-slate-800/80 no-print">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <a href="#top" class="flex items-center gap-2.5 min-w-0 group">
-        <span class="font-mono text-[11px] font-semibold tracking-wide px-2 py-1 rounded bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 shrink-0">
-          RES. 6178755449
-        </span>
-        <span class="font-display font-bold text-sm sm:text-base tracking-tight text-slate-900 dark:text-white truncate">
-          Refund Journey
-        </span>
-      </a>
+  <!-- Deep Navy Hero Banner with Blueprint Grid -->
+  <header id="top" class="hero-grid-bg text-white border-b border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-20 sm:pb-24">
+      <!-- Top Action Toolbar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-8 border-b border-white/10">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="font-mono text-[11px] font-semibold tracking-wider uppercase px-2.5 py-1 rounded bg-white/10 border border-white/15 text-slate-100 shrink-0 tabular">
+            RES. 6178755449
+          </span>
+          <span class="hidden sm:inline text-xs font-medium text-slate-300 truncate">
+            Consumer-Advocacy Case Dossier &middot; Updated Dec 24, 2026
+          </span>
+        </div>
 
-      <nav class="hidden md:flex items-center gap-1 text-sm font-medium text-slate-600 dark:text-slate-300" aria-label="Primary sections">
-        <a href="#overview" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors">Overview</a>
-        <a href="#contradictions" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors">Contradictions</a>
-        <a href="#records" onclick="setView('timeline')" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors">Timeline</a>
-        <a href="#records" onclick="setView('table')" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors">Full Table</a>
-      </nav>
+        <div class="flex items-center gap-2 no-print shrink-0">
+          <button id="themeToggle" type="button" aria-label="Toggle light or dark mode" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-white/10 hover:bg-white/15 border border-white/15 text-white transition-colors cursor-pointer">
+            <svg class="w-3.5 h-3.5 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+            </svg>
+            <svg class="w-3.5 h-3.5 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <span class="hidden sm:inline dark:hidden">Dark Mode</span>
+            <span class="hidden sm:dark:inline">Light Mode</span>
+          </button>
 
-      <div class="flex items-center gap-2 shrink-0">
-        <button id="copySummaryBtn" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors cursor-pointer" title="Copy clean Markdown summary">
-          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-          </svg>
-          Copy Summary
-        </button>
+          <button id="copySummaryBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-white/10 hover:bg-white/15 border border-white/15 text-white transition-colors cursor-pointer">
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span>Copy Summary</span>
+          </button>
 
-        <button id="themeToggle" type="button" aria-label="Toggle dark mode" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors cursor-pointer">
-          <svg id="sunIcon" class="w-4 h-4 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
-          </svg>
-          <svg id="moonIcon" class="w-4 h-4 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-        </button>
+          <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-white text-[#0f172a] hover:bg-slate-100 transition-colors cursor-pointer">
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path d="M6 9V2h12v7"></path>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+              <rect x="6" y="14" width="12" height="8"></rect>
+            </svg>
+            <span>Print / PDF</span>
+          </button>
+        </div>
+      </div>
 
-        <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-900 text-white dark:bg-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-100 transition-colors cursor-pointer">
-          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path d="M6 9V2h12v7"></path>
-            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
-            <rect x="6" y="14" width="12" height="8"></rect>
-          </svg>
-          <span>Print / PDF</span>
-        </button>
+      <!-- Hero Content -->
+      <div class="pt-8 sm:pt-10 max-w-4xl">
+        <p class="font-mono text-[11px] sm:text-xs font-semibold tracking-[0.16em] uppercase text-slate-300 tabular">
+          CASE DOSSIER &middot; RESERVATION 6178755449
+        </p>
+
+        <h1 class="mt-3 font-serif font-bold text-3xl sm:text-5xl tracking-tight text-white leading-[1.12]">
+          Booking.com Refund &mdash; Refund Journey
+        </h1>
+
+        <p class="mt-3 text-sm sm:text-base text-slate-300 font-medium tabular">
+          Covent Garden (London, Aug 26&ndash;29, 2026) &middot; Prepaid &pound;1,295.11 ($1,731.96)
+        </p>
+
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#dc2626]/20 border border-[#dc2626]/50 text-red-200 tabular">
+            <span class="w-2 h-2 rounded-full bg-[#ef4444]"></span>
+            Status: Travel Credit Issued &middot; Cash Refund Denied (Dec 24, 2026)
+          </span>
+        </div>
       </div>
     </div>
   </header>
 
-  <main id="top">
-    <!-- Hero Section -->
-    <section class="hero-section relative bg-gradient-to-br from-[#0B1528] via-[#10203C] to-[#16294A] text-white overflow-hidden">
-      <div class="hero-grid absolute inset-0 pointer-events-none"></div>
-      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm mb-6">
-          <span class="w-1.5 h-1.5 rounded-full bg-teal-400"></span>
-          <span class="font-mono text-[11px] font-medium tracking-wider uppercase text-slate-200">
-            Documented Case Log &bull; Covent Garden, London
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 space-y-12">
+
+    <!-- KPI Stat Boxes Row: EXACTLY 5 non-overlapping cards overlapping only the bottom edge of the dark navy hero -->
+    <section aria-label="Key case metrics" class="kpi-overlap -mt-12 sm:-mt-14 relative z-10 print-break-avoid">
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+        <!-- Card 1 -->
+        <div class="card-surface rounded-xl bg-white dark:bg-[#111c33] border border-[#e2e8f0] dark:border-slate-700/80 p-5 shadow-md flex flex-col justify-between min-h-[128px]">
+          <p class="font-mono font-bold text-2xl sm:text-[26px] tracking-tight text-[#0f172a] dark:text-white leading-tight tabular">
+            26 Entries
+          </p>
+          <div class="mt-3">
+            <p class="text-xs sm:text-[13px] font-bold text-[#0f172a] dark:text-slate-100">
+              Documented log
+            </p>
+            <p class="text-[11px] sm:text-xs text-[#475569] dark:text-slate-400 mt-0.5 tabular">
+              Nov 26, 2025 &ndash; Dec 24, 2026
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="card-surface rounded-xl bg-white dark:bg-[#111c33] border border-[#e2e8f0] dark:border-slate-700/80 p-5 shadow-md flex flex-col justify-between min-h-[128px]">
+          <p class="font-mono font-bold text-2xl sm:text-[26px] tracking-tight text-[#0f172a] dark:text-white leading-tight tabular">
+            11 Contacts
+          </p>
+          <div class="mt-3">
+            <p class="text-xs sm:text-[13px] font-bold text-[#0f172a] dark:text-slate-100 tabular">
+              7 chats &middot; 4 phone calls
+            </p>
+            <p class="text-[11px] sm:text-xs text-[#475569] dark:text-slate-400 mt-0.5">
+              Live support interactions
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="card-surface rounded-xl bg-white dark:bg-[#111c33] border border-[#e2e8f0] dark:border-slate-700/80 p-5 shadow-md flex flex-col justify-between min-h-[128px]">
+          <p class="font-mono font-bold text-2xl sm:text-[26px] tracking-tight text-[#0f172a] dark:text-white leading-tight tabular">
+            121 Days
+          </p>
+          <div class="mt-3">
+            <p class="text-xs sm:text-[13px] font-bold text-[#0f172a] dark:text-slate-100">
+              Since cancellation
+            </p>
+            <p class="text-[11px] sm:text-xs text-[#475569] dark:text-slate-400 mt-0.5 tabular">
+              Aug 25 &ndash; Dec 24, 2026
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="card-surface rounded-xl bg-white dark:bg-[#111c33] border border-[#e2e8f0] dark:border-slate-700/80 p-5 shadow-md flex flex-col justify-between min-h-[128px]">
+          <p class="font-mono font-bold text-2xl sm:text-[26px] tracking-tight text-[#0f172a] dark:text-white leading-tight tabular">
+            198 Days
+          </p>
+          <div class="mt-3">
+            <p class="text-xs sm:text-[13px] font-bold text-[#0f172a] dark:text-slate-100">
+              Since card charge
+            </p>
+            <p class="text-[11px] sm:text-xs text-[#475569] dark:text-slate-400 mt-0.5 tabular">
+              Jun 9 &ndash; Dec 24, 2026
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="card-surface rounded-xl bg-white dark:bg-[#111c33] border border-[#e2e8f0] dark:border-slate-700/80 p-5 shadow-md flex flex-col justify-between min-h-[128px]">
+          <p class="font-mono font-bold text-2xl sm:text-[26px] tracking-tight text-[#0f172a] dark:text-white leading-tight tabular">
+            5 Submissions
+          </p>
+          <div class="mt-3">
+            <p class="text-xs sm:text-[13px] font-bold text-[#0f172a] dark:text-slate-100">
+              Documents &amp; details uploaded
+            </p>
+            <p class="text-[11px] sm:text-xs text-[#475569] dark:text-slate-400 mt-0.5">
+              Credit card statements sent 3 separate times
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13-Month Escalation Strip (Classic Horizontal Track through Dec 24, 2026) -->
+    <section id="escalation" class="scroll-mt-8 print-break-avoid">
+      <div class="card-surface rounded-xl bg-white dark:bg-[#111c33] border border-[#e2e8f0] dark:border-slate-700/80 p-5 sm:p-7 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+          <div>
+            <p class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#475569] dark:text-slate-400">
+              Chronological Overview &middot; Click Any Month to Filter
+            </p>
+            <h2 class="font-serif font-bold text-2xl text-[#0f172a] dark:text-white mt-0.5">
+              13-Month Escalation Strip
+            </h2>
+            <p class="text-xs sm:text-sm text-[#475569] dark:text-slate-400 mt-1 tabular">
+              Nov 26, 2025 &ndash; Dec 24, 2026 &middot; 26 documented events spanning every month through the final Dec 24 email
+    <!-- 13-Month Escalation Strip (Original Horizontal Format — Including Dec 24) -->
+    <section id="escalation" class="scroll-mt-8 print-break-avoid">
+      <div class="card-surface rounded-2xl bg-white dark:bg-[#111c33] border border-[#e2e8f0] dark:border-slate-700/80 px-6 py-7 sm:px-8 sm:py-7 shadow-sm">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 class="text-xl font-bold tracking-tight text-[#0f172a] dark:text-white">
+            13-Month Escalation Strip
+          </h2>
+          <span class="font-mono text-[13px] text-[#64748b] dark:text-slate-400 tabular">
+            Nov 2025 &rarr; Dec 2026
           </span>
         </div>
-
-        <h1 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight leading-[1.1] max-w-3xl text-white">
-          Booking.com Refund &mdash; Refund Journey
-        </h1>
-        <p class="mt-4 text-base sm:text-lg text-slate-300 max-w-3xl leading-relaxed">
-          Reservation <span class="font-mono font-medium text-white">6178755449</span> &mdash; Family trip of six (Aug 26&ndash;29, 2026). Complete 26-entry documentation log tracking every warning, last-minute cancellation, support interaction, document submission, and contradictory promise from <span class="font-mono text-slate-100">Nov 26, 2025</span> through <span class="font-mono text-slate-100">Dec 24, 2026</span>.
+        <p class="mt-1 text-sm text-[#64748b] dark:text-slate-400">
+          Click any chapter pill below to filter and jump straight to that phase of the timeline.
         </p>
 
-        <!-- Current Status Callout Banner -->
-        <div class="mt-9 rounded-2xl border border-red-400/35 bg-red-950/45 backdrop-blur-md p-5 sm:p-6 shadow-2xl shadow-black/20">
-          <div class="flex flex-col sm:flex-row sm:items-start gap-4">
-            <div class="flex items-center gap-2.5 shrink-0 pt-0.5">
-              <span class="relative flex h-3 w-3 status-pulse">
-                <span class="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
-              </span>
-              <span class="font-mono text-xs font-semibold tracking-wider uppercase text-red-200">
-                Latest Status &middot; Dec 24, 2026
-              </span>
-            </div>
-            <div class="min-w-0">
-              <h2 class="font-display font-bold text-lg sm:text-xl text-white leading-snug">
-                Cash Refund Denied &mdash; US$1,731.96 Issued as Wallet Travel Credit
-              </h2>
-              <p class="mt-1.5 text-sm sm:text-[15px] text-slate-200 leading-relaxed">
-                After written confirmation on <span class="font-mono font-medium text-white">Dec 7, 2026</span> of a <span class="font-mono font-medium text-white">GBP 1,295.11</span> bank transfer and a re-escalation on <span class="font-mono font-medium text-white">Dec 23, 2026</span>, Booking.com posted <span class="font-mono font-semibold text-red-200">US$1,731.96</span> in Wallet travel credits on <span class="font-mono font-medium text-white">Dec 24, 2026</span> and emailed that it is unable to convert travel credit to cash, citing &ldquo;changing regulatory standards.&rdquo; Markus is disappointed and evaluating next steps.
-              </p>
-            </div>
+        <!-- Horizontal Multi-Colored Bar Track -->
+        <div class="thin-scroll overflow-x-auto pb-2">
+          <div id="escalationTrack" class="relative min-w-[680px] h-2 rounded-full mt-14 mb-12 mx-3">
+            <!-- Segments -->
+            <div class="absolute inset-y-0 rounded-l-full" style="left: 0%; width: 47.5%; background: rgba(94, 168, 167, 0.65);"></div>
+            <div class="absolute inset-y-0" style="left: 47.5%; width: 9%; background: rgba(217, 119, 6, 0.72);"></div>
+            <div class="absolute inset-y-0" style="left: 56.5%; width: 9.5%; background: rgba(220, 38, 38, 0.80);"></div>
+            <div class="absolute inset-y-0" style="left: 66%; width: 27.5%; background: rgba(99, 102, 241, 0.78);"></div>
+            <div class="absolute inset-y-0 rounded-r-full" style="left: 93.5%; width: 6.5%; background: #dc2626;"></div>
+
+            <!-- 2026 arrow marker below track -->
+            <span class="absolute top-6 font-mono text-[11px] font-medium text-[#64748b] dark:text-slate-400 whitespace-nowrap pointer-events-none" style="left: 16%;">2026 &rarr;</span>
+
+            <!-- Milestone Dots injected by JS -->
+            <div id="trackDots"></div>
           </div>
         </div>
+
+        <!-- 5 Chapter Filter Pills (2 clean flex-wrap rows) -->
+        <div id="chapterPills" class="mt-2 flex flex-wrap items-center gap-2.5"></div>
       </div>
     </section>
 
-    <!-- KPI Summary Strip -->
-    <section id="overview" class="max-w-6xl mx-auto px-4 sm:px-6 -mt-6 relative z-10">
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-        <div class="card-surface rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-5 shadow-sm reveal print-break-inside-avoid">
-          <p class="font-mono text-2xl sm:text-[26px] font-bold tracking-tight text-slate-900 dark:text-white">26 Entries</p>
-          <p class="mt-1 text-sm font-semibold text-slate-700 dark:text-slate-200">Documented log</p>
-          <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Nov 26, 2025 &ndash; Dec 24, 2026</p>
-        </div>
-
-        <div class="card-surface rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-5 shadow-sm reveal print-break-inside-avoid">
-          <p class="font-mono text-2xl sm:text-[26px] font-bold tracking-tight text-slate-900 dark:text-white">11 Contacts</p>
-          <p class="mt-1 text-sm font-semibold text-slate-700 dark:text-slate-200">7 chats &middot; 4 phone calls</p>
-          <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Live support interactions</p>
-        </div>
-
-        <div class="card-surface rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-5 shadow-sm reveal print-break-inside-avoid">
-          <p class="font-mono text-2xl sm:text-[26px] font-bold tracking-tight text-slate-900 dark:text-white">121 Days</p>
-          <p class="mt-1 text-sm font-semibold text-slate-700 dark:text-slate-200">Since cancellation</p>
-          <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Aug 25 &ndash; Dec 24, 2026</p>
-        </div>
-
-        <div class="card-surface rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-5 shadow-sm reveal print-break-inside-avoid">
-          <p class="font-mono text-2xl sm:text-[26px] font-bold tracking-tight text-slate-900 dark:text-white">198 Days</p>
-          <p class="mt-1 text-sm font-semibold text-slate-700 dark:text-slate-200">Since card charge</p>
-          <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Jun 9 &ndash; Dec 24, 2026</p>
-        </div>
-
-        <div class="card-surface rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-5 shadow-sm border-l-4 border-l-red-600 reveal print-break-inside-avoid">
-          <p class="font-mono text-xl sm:text-[20px] font-bold tracking-tight text-red-600 dark:text-red-400">&pound;1,295.11 &rarr; $1,731.96</p>
-          <p class="mt-1 text-sm font-semibold text-slate-700 dark:text-slate-200">Confirmed bank transfer</p>
-          <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Issued as Wallet travel credit</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- KPI Summary Strip -->
-    <section id="overview" class="max-w-6xl mx-auto px-4 sm:px-6 -mt-6 relative z-10">
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="card-surface rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-5 shadow-sm reveal print-break-inside-avoid">
-          <p class="font-mono text-2xl sm:text-[26px] font-bold tracking-tight text-slate-900 dark:text-white">11 Live Contacts</p>
-          <p class="mt-1 text-sm font-semibold text-slate-700 dark:text-slate-200">7 support chats &amp; 4 phone calls</p>
-          <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">24 total documented entries</p>
-        </div>
-
-        <div class="card-surface rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-5 shadow-sm reveal print-break-inside-avoid">
-          <p class="font-mono text-2xl sm:text-[26px] font-bold tracking-tight text-slate-900 dark:text-white">2&ndash;7 Bus. Days</p>
-          <p class="mt-1 text-sm font-semibold text-slate-700 dark:text-slate-200">Next promised update window</p>
-          <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Re-escalated to finance on Dec 23</p>
-        </div>
-
-        <div class="card-surface rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-5 shadow-sm reveal print-break-inside-avoid">
-          <p class="font-mono text-2xl sm:text-[26px] font-bold tracking-tight text-slate-900 dark:text-white">10 Live Contacts</p>
-          <p class="mt-1 text-sm font-semibold text-slate-700 dark:text-slate-200">6 support chats &amp; 4 phone calls</p>
-          <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Across 6 months of follow-ups</p>
-        </div>
-
-        <div class="card-surface rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-5 shadow-sm reveal print-break-inside-avoid">
-          <p class="font-mono text-2xl sm:text-[26px] font-bold tracking-tight text-slate-900 dark:text-white">5 Submissions</p>
-          <p class="mt-1 text-sm font-semibold text-slate-700 dark:text-slate-200">Documents &amp; details uploaded</p>
-          <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Credit card statements sent 3 separate times</p>
-        </div>
-
-        <div class="card-surface rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-5 shadow-sm border-l-4 border-l-red-600 reveal print-break-inside-avoid">
-          <p class="font-mono text-xl sm:text-[22px] font-bold tracking-tight text-red-600 dark:text-red-400">&pound;1,295.11 &rarr; $1,731.96</p>
-          <p class="mt-1 text-sm font-semibold text-slate-700 dark:text-slate-200">Bank transfer switched to credit</p>
-          <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Plus &pound;51.34 inconvenience credit on Aug 25</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 13-Month Escalation Strip & Payout Reset Bar -->
-    <section class="max-w-6xl mx-auto px-4 sm:px-6 mt-10 space-y-5">
-      <!-- Chapter Visualization -->
-      <div class="card-surface rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm reveal print-break-inside-avoid">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-5">
-          <div>
-            <h2 class="font-display font-bold text-lg text-slate-900 dark:text-white">13-Month Escalation Strip</h2>
-            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Click any chapter pill below to filter and jump straight to that phase of the timeline.</p>
-          </div>
-          <span class="font-mono text-xs text-slate-500 dark:text-slate-400">Nov 2025 &rarr; Dec 2026</span>
-        </div>
-
-        <!-- SVG Proportional Bar -->
-        <div class="overflow-x-auto pb-2">
-          <svg viewBox="0 0 920 74" class="w-full min-w-[640px] h-auto" role="img" aria-label="13-month escalation timeline from November 2025 to December 2026">
-            <!-- Base track -->
-            <rect x="20" y="34" width="880" height="6" rx="3" class="fill-slate-200 dark:fill-slate-800" />
-            <!-- Chapter segments -->
-            <rect x="20" y="34" width="430" height="6" rx="3" fill="#0D9488" opacity="0.45" />
-            <rect x="450" y="34" width="70" height="6" fill="#D97706" opacity="0.7" />
-            <rect x="520" y="34" width="90" height="6" fill="#DC2626" opacity="0.85" />
-            <rect x="610" y="34" width="250" height="6" fill="#4F46E5" opacity="0.7" />
-            <rect x="860" y="34" width="40" height="6" rx="3" fill="#DC2626" />
-
-            <!-- Key Milestone Dots -->
-            <circle cx="28" cy="37" r="7" fill="#0D9488" stroke="#FFFFFF" stroke-width="2" />
-            <text x="28" y="20" text-anchor="start" font-family="JetBrains Mono, monospace" font-size="10" class="fill-slate-500 dark:fill-slate-400">Nov 26</text>
-
-            <circle cx="430" cy="37" r="6" fill="#0D9488" stroke="#FFFFFF" stroke-width="2" />
-            <text x="430" y="20" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" class="fill-slate-500 dark:fill-slate-400">Jun 9</text>
-
-            <circle cx="485" cy="37" r="6" fill="#D97706" stroke="#FFFFFF" stroke-width="2" />
-            <text x="485" y="20" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#D97706">Jul 17</text>
-
-            <!-- Aug 25 cluster -->
-            <circle cx="534" cy="37" r="9" fill="#DC2626" stroke="#FFFFFF" stroke-width="2" opacity="0.25" />
-            <circle cx="534" cy="37" r="6" fill="#DC2626" stroke="#FFFFFF" stroke-width="2" />
-            <circle cx="546" cy="37" r="5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5" />
-            <circle cx="556" cy="37" r="5" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.5" />
-            <circle cx="566" cy="37" r="5" fill="#0D9488" stroke="#FFFFFF" stroke-width="1.5" />
-            <text x="550" y="20" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#DC2626">Aug 25 (7 events)</text>
-
-            <circle cx="628" cy="37" r="5.5" fill="#4F46E5" stroke="#FFFFFF" stroke-width="2" />
-            <text x="628" y="20" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" class="fill-slate-500 dark:fill-slate-400">Sep 16</text>
-
-            <circle cx="688" cy="37" r="5.5" fill="#4F46E5" stroke="#FFFFFF" stroke-width="2" />
-            <text x="688" y="20" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" class="fill-slate-500 dark:fill-slate-400">Oct 2</text>
-
-            <circle cx="748" cy="37" r="6" fill="#059669" stroke="#FFFFFF" stroke-width="2" />
-            <text x="748" y="20" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#059669">Nov 6</text>
-
-            <circle cx="808" cy="37" r="6" fill="#D97706" stroke="#FFFFFF" stroke-width="2" />
-            <text x="808" y="20" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#D97706">Dec 4</text>
-
-            <circle cx="842" cy="37" r="6" fill="#059669" stroke="#FFFFFF" stroke-width="2" />
-            <text x="842" y="62" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#059669">Dec 7</text>
-
-            <circle cx="892" cy="37" r="7.5" fill="#DC2626" stroke="#FFFFFF" stroke-width="2" />
-            <text x="892" y="20" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#DC2626">Dec 23</text>
-
-            <!-- Year markers -->
-            <text x="28" y="62" font-family="Inter, sans-serif" font-size="10" class="fill-slate-400">2025</text>
-            <text x="145" y="62" font-family="Inter, sans-serif" font-size="10" class="fill-slate-400">2026 &rarr;</text>
-          </svg>
-        </div>
-
-        <!-- Clickable Chapter Pills -->
-        <div class="mt-4 flex flex-wrap gap-2">
-          <button type="button" onclick="jumpToChapter(1)" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-teal-50 text-teal-800 border border-teal-200 hover:bg-teal-100 dark:bg-teal-950/40 dark:text-teal-300 dark:border-teal-800 transition-colors cursor-pointer">
-            1. Booking &amp; Payment <span class="font-mono opacity-75 ml-1">Nov 26&ndash;Jun 9</span>
-          </button>
-          <button type="button" onclick="jumpToChapter(2)" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800 transition-colors cursor-pointer">
-            2. Early Scam Warnings <span class="font-mono opacity-75 ml-1">Jul 17&ndash;18</span>
-          </button>
-          <button type="button" onclick="jumpToChapter(3)" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-50 text-red-800 border border-red-200 hover:bg-red-100 dark:bg-red-950/40 dark:text-red-300 dark:border-red-800 transition-colors cursor-pointer">
-            3. Last-Minute Cancellation <span class="font-mono opacity-75 ml-1">Aug 25&ndash;29</span>
-          </button>
-          <button type="button" onclick="jumpToChapter(4)" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100 dark:bg-indigo-950/40 dark:text-indigo-300 dark:border-indigo-800 transition-colors cursor-pointer">
-            4. The 4-Month Support Loop <span class="font-mono opacity-75 ml-1">Sep 16&ndash;Dec 16</span>
-          </button>
-          <button type="button" onclick="jumpToChapter(5)" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-600 text-white hover:bg-red-700 transition-colors cursor-pointer">
-            5. The Credit Switch <span class="font-mono opacity-85 ml-1">Dec 23</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Repeated Payout Timelines & Resets -->
-      <div class="card-surface rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm reveal print-break-inside-avoid">
-        <h3 class="font-display font-bold text-sm uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">
-          Repeated Payout Timelines &amp; Resets
-        </h3>
-        <div class="flex flex-wrap items-center gap-2 text-xs">
-          <span class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><strong class="font-mono">Aug 25:</strong> Promised full refund</span>
-          <span class="text-slate-400">&rarr;</span>
-          <span class="px-2.5 py-1.5 rounded-lg bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800"><strong class="font-mono">Sep 16:</strong> &ldquo;Wait until end of month&rdquo;</span>
-          <span class="text-slate-400">&rarr;</span>
-          <span class="px-2.5 py-1.5 rounded-lg bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800"><strong class="font-mono">Oct 2:</strong> &ldquo;2 days for property&rdquo;</span>
-          <span class="text-slate-400">&rarr;</span>
-          <span class="px-2.5 py-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800"><strong class="font-mono">Nov 6:</strong> &ldquo;14 days / 7&ndash;12 business days&rdquo;</span>
-          <span class="text-slate-400">&rarr;</span>
-          <span class="px-2.5 py-1.5 rounded-lg bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800"><strong class="font-mono">Dec 4:</strong> &ldquo;2 days + 3 months statements&rdquo;</span>
-          <span class="text-slate-400">&rarr;</span>
-          <span class="px-2.5 py-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800"><strong class="font-mono">Dec 7:</strong> Bank transfer offered</span>
-          <span class="text-slate-400">&rarr;</span>
-          <span class="px-2.5 py-1.5 rounded-lg bg-blue-50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800"><strong class="font-mono">Dec 16:</strong> &ldquo;2&ndash;7 business days&rdquo;</span>
-          <span class="text-slate-400">&rarr;</span>
-          <span class="px-2.5 py-1.5 rounded-lg bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800"><strong class="font-mono">Dec 23:</strong> Wallet credit / Re-escalated</span>
-          <span class="text-slate-400">&rarr;</span>
-          <span class="px-2.5 py-1.5 rounded-lg bg-red-600 text-white font-semibold"><strong class="font-mono">Dec 24:</strong> Cash refund denied</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Promised vs. Reality Section -->
-    <section id="contradictions" class="max-w-6xl mx-auto px-4 sm:px-6 mt-12">
-      <div class="mb-5 reveal">
-        <span class="font-mono text-xs font-semibold uppercase tracking-wider text-red-600 dark:text-red-400">Key Discrepancies</span>
-        <h2 class="font-display font-bold text-2xl sm:text-3xl tracking-tight text-slate-900 dark:text-white mt-1">
+    <!-- Promised vs. Reality (Original Split-Card Format — 6 Cards, Updated Content) -->
+    <section id="comparison" class="scroll-mt-8">
+      <div class="mb-5">
+        <p class="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#dc2626] dark:text-red-400">
+          KEY DISCREPANCIES
+        </p>
+        <h2 class="text-[28px] font-bold tracking-tight text-[#0f172a] dark:text-white mt-0.5 leading-tight">
           Promised vs. Reality
         </h2>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
         <!-- Card 1 -->
-        <article class="card-surface rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm reveal print-break-inside-avoid">
-          <div class="px-5 py-3.5 bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
-            <h3 class="font-display font-bold text-sm sm:text-base text-slate-900 dark:text-white">Pre-Trip Scam Warnings</h3>
-            <span class="font-mono text-[11px] font-medium px-2 py-0.5 rounded bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">Jul 17 &amp; Aug 25</span>
+        <article class="card-surface print-break-avoid rounded-[14px] bg-white dark:bg-[#0f172a] border border-[#e2e8f0] dark:border-slate-800 shadow-sm overflow-hidden flex flex-col">
+          <div class="flex items-center justify-between gap-3 px-5 py-4 border-b border-[#e2e8f0] dark:border-slate-800">
+            <h3 class="text-[15px] font-bold text-[#0f172a] dark:text-white leading-snug">Pre-Trip Scam Warnings</h3>
+            <span class="font-mono text-[11px] font-semibold px-2.5 py-1 rounded-md whitespace-nowrap bg-[#fef3c7] text-[#92400e] dark:bg-amber-950/70 dark:text-amber-300 tabular">Jul 17 &amp; Aug 25</span>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 dark:divide-slate-800">
-            <div class="p-4 sm:p-5">
-              <p class="text-[11px] font-mono font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-1.5">Promised</p>
-              <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">&ldquo;Everything is fine&rdquo; &mdash; told support would contact and escalate to the property.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 flex-1">
+            <div class="px-5 py-4 bg-white dark:bg-[#0f172a] sm:border-r border-b sm:border-b-0 border-[#f1f5f9] dark:border-slate-800">
+              <p class="font-mono text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#059669] dark:text-emerald-400 mb-2">PROMISED</p>
+              <p class="text-[13.5px] leading-[1.55] text-[#334155] dark:text-slate-300">&ldquo;Everything is fine&rdquo; &mdash; told support would contact and escalate to the property.</p>
             </div>
-            <div class="p-4 sm:p-5 bg-red-50/35 dark:bg-red-950/15">
-              <p class="text-[11px] font-mono font-semibold uppercase tracking-wider text-red-700 dark:text-red-400 mb-1.5">Reality</p>
-              <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">Reservation canceled on Aug 25 with less than a day before check-in, leaving a family of six with no accommodation.</p>
+            <div class="px-5 py-4 bg-[#fff8f8] dark:bg-[#dc2626]/[0.08]">
+              <p class="font-mono text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#dc2626] dark:text-red-400 mb-2">REALITY</p>
+              <p class="text-[13.5px] leading-[1.55] text-[#334155] dark:text-slate-300">Reservation canceled on Aug 25 with less than a day before check-in, leaving a family of six with no accommodation.</p>
             </div>
           </div>
         </article>
 
-        <!-- Card 2 -->
-        <article class="card-surface rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm reveal print-break-inside-avoid">
-          <div class="px-5 py-3.5 bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
-            <h3 class="font-display font-bold text-sm sm:text-base text-slate-900 dark:text-white">Extra Accommodation Costs</h3>
-            <span class="font-mono text-[11px] font-medium px-2 py-0.5 rounded bg-red-100 text-red-800 dark:bg-red-950/60 dark:text-red-300">Aug 25 &amp; Aug 29</span>
+        <!-- Card 2 (Aug 25 Full Refund Promised) -->
+        <article class="card-surface print-break-avoid rounded-[14px] bg-white dark:bg-[#0f172a] border border-[#e2e8f0] dark:border-slate-800 shadow-sm overflow-hidden flex flex-col">
+          <div class="flex items-center justify-between gap-3 px-5 py-4 border-b border-[#e2e8f0] dark:border-slate-800">
+            <h3 class="text-[15px] font-bold text-[#0f172a] dark:text-white leading-snug">Full Refund Promised</h3>
+            <span class="font-mono text-[11px] font-semibold px-2.5 py-1 rounded-md whitespace-nowrap bg-[#fee2e2] text-[#b91c1c] dark:bg-red-950/70 dark:text-red-300 tabular">Aug 25 &rarr; Dec 24</span>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 dark:divide-slate-800">
-            <div class="p-4 sm:p-5">
-              <p class="text-[11px] font-mono font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-1.5">Promised</p>
-              <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">Advised extra costs for a new booking may be reimbursed upon submitting documentation. Documents uploaded Aug 29.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 flex-1">
+            <div class="px-5 py-4 bg-white dark:bg-[#0f172a] sm:border-r border-b sm:border-b-0 border-[#f1f5f9] dark:border-slate-800">
+              <p class="font-mono text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#059669] dark:text-emerald-400 mb-2">PROMISED</p>
+              <p class="text-[13.5px] leading-[1.55] text-[#334155] dark:text-slate-300">On Aug 25, support waived the cancellation fee and promised a full refund after the property canceled.</p>
             </div>
-            <div class="p-4 sm:p-5 bg-red-50/35 dark:bg-red-950/15">
-              <p class="text-[11px] font-mono font-semibold uppercase tracking-wider text-red-700 dark:text-red-400 mb-1.5">Reality</p>
-              <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">Never received any response. Later calls claimed this was covered by the &pound;51.34 travel credit issued Aug 25, contradicting prior interactions.</p>
+            <div class="px-5 py-4 bg-[#fff8f8] dark:bg-[#dc2626]/[0.08]">
+              <p class="font-mono text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#dc2626] dark:text-red-400 mb-2">REALITY</p>
+              <p class="text-[13.5px] leading-[1.55] text-[#334155] dark:text-slate-300">That never happened &mdash; Markus received US$1,731.96 in Booking.com Wallet travel credit instead of a refund.</p>
             </div>
           </div>
         </article>
 
         <!-- Card 3 -->
-        <article class="card-surface rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm reveal print-break-inside-avoid">
-          <div class="px-5 py-3.5 bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
-            <h3 class="font-display font-bold text-sm sm:text-base text-slate-900 dark:text-white">Payout Timeline Resets</h3>
-            <span class="font-mono text-[11px] font-medium px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300">Nov 6 &rarr; Dec 4</span>
+        <article class="card-surface print-break-avoid rounded-[14px] bg-white dark:bg-[#0f172a] border border-[#e2e8f0] dark:border-slate-800 shadow-sm overflow-hidden flex flex-col">
+          <div class="flex items-center justify-between gap-3 px-5 py-4 border-b border-[#e2e8f0] dark:border-slate-800">
+            <h3 class="text-[15px] font-bold text-[#0f172a] dark:text-white leading-snug">Extra Accommodation Costs</h3>
+            <span class="font-mono text-[11px] font-semibold px-2.5 py-1 rounded-md whitespace-nowrap bg-[#fee2e2] text-[#b91c1c] dark:bg-red-950/70 dark:text-red-300 tabular">Aug 25 &amp; Aug 29</span>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 dark:divide-slate-800">
-            <div class="p-4 sm:p-5">
-              <p class="text-[11px] font-mono font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-1.5">Promised</p>
-              <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">Nov 6 call confirmed proof received, property unresponsive, and assured payout within 14 days (email: typically 7&ndash;12 business days).</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 flex-1">
+            <div class="px-5 py-4 bg-white dark:bg-[#0f172a] sm:border-r border-b sm:border-b-0 border-[#f1f5f9] dark:border-slate-800">
+              <p class="font-mono text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#059669] dark:text-emerald-400 mb-2">PROMISED</p>
+              <p class="text-[13.5px] leading-[1.55] text-[#334155] dark:text-slate-300">Advised extra costs for a new booking may be reimbursed upon submitting documentation. Documents uploaded Aug 29.</p>
             </div>
-            <div class="p-4 sm:p-5 bg-red-50/35 dark:bg-red-950/15">
-              <p class="text-[11px] font-mono font-semibold uppercase tracking-wider text-red-700 dark:text-red-400 mb-1.5">Reality</p>
-              <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">Dec 4 chat restarted the clock (&ldquo;2 days for property to respond&rdquo;) and requested Aug, Sep, and Oct credit card statements again.</p>
+            <div class="px-5 py-4 bg-[#fff8f8] dark:bg-[#dc2626]/[0.08]">
+              <p class="font-mono text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#dc2626] dark:text-red-400 mb-2">REALITY</p>
+              <p class="text-[13.5px] leading-[1.55] text-[#334155] dark:text-slate-300">Never received any response. Later calls claimed this was covered by the &pound;51.34 travel credit issued Aug 25, contradicting prior interactions.</p>
             </div>
           </div>
         </article>
 
         <!-- Card 4 -->
-        <article class="card-surface rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm reveal print-break-inside-avoid">
-          <div class="px-5 py-3.5 bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
-            <h3 class="font-display font-bold text-sm sm:text-base text-slate-900 dark:text-white">Re-escalation &amp; Final Refusal</h3>
-            <span class="font-mono text-[11px] font-medium px-2 py-0.5 rounded bg-red-600 text-white">Dec 23 &rarr; Dec 24</span>
+        <article class="card-surface print-break-avoid rounded-[14px] bg-white dark:bg-[#0f172a] border border-[#e2e8f0] dark:border-slate-800 shadow-sm overflow-hidden flex flex-col">
+          <div class="flex items-center justify-between gap-3 px-5 py-4 border-b border-[#e2e8f0] dark:border-slate-800">
+            <h3 class="text-[15px] font-bold text-[#0f172a] dark:text-white leading-snug">Payout Timeline Resets</h3>
+            <span class="font-mono text-[11px] font-semibold px-2.5 py-1 rounded-md whitespace-nowrap bg-[#e0e7ff] text-[#3730a3] dark:bg-indigo-950/70 dark:text-indigo-300 tabular">Nov 6 &rarr; Dec 4</span>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 dark:divide-slate-800">
-            <div class="p-4 sm:p-5">
-              <p class="text-[11px] font-mono font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-1.5">Promised</p>
-              <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">Dec 23 chat re-escalated the Dec 7 email to finance with an update expected in 2 to 7 business days.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 flex-1">
+            <div class="px-5 py-4 bg-white dark:bg-[#0f172a] sm:border-r border-b sm:border-b-0 border-[#f1f5f9] dark:border-slate-800">
+              <p class="font-mono text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#059669] dark:text-emerald-400 mb-2">PROMISED</p>
+              <p class="text-[13.5px] leading-[1.55] text-[#334155] dark:text-slate-300">Nov 6 call confirmed proof received, property unresponsive, and assured payout within 14 days (email: typically 7&ndash;12 business days).</p>
             </div>
-            <div class="p-4 sm:p-5 bg-red-50/35 dark:bg-red-950/15">
-              <p class="text-[11px] font-mono font-semibold uppercase tracking-wider text-red-700 dark:text-red-400 mb-1.5">Reality</p>
-              <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">One day later (Dec 24), Booking.com posted the $1,731.96 travel credits and emailed that it cannot convert travel credit to cash, citing &ldquo;changing regulatory standards.&rdquo;</p>
+            <div class="px-5 py-4 bg-[#fff8f8] dark:bg-[#dc2626]/[0.08]">
+              <p class="font-mono text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#dc2626] dark:text-red-400 mb-2">REALITY</p>
+              <p class="text-[13.5px] leading-[1.55] text-[#334155] dark:text-slate-300">Dec 4 chat restarted the clock (&ldquo;2 days for property to respond&rdquo;) and requested Aug, Sep, and Oct credit card statements again.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 5 (Dec 7 Bank Transfer Agreement) -->
+        <article class="card-surface print-break-avoid rounded-[14px] bg-white dark:bg-[#0f172a] border border-[#e2e8f0] dark:border-slate-800 shadow-sm overflow-hidden flex flex-col">
+          <div class="flex items-center justify-between gap-3 px-5 py-4 border-b border-[#e2e8f0] dark:border-slate-800">
+            <h3 class="text-[15px] font-bold text-[#0f172a] dark:text-white leading-snug">Bank Transfer Agreement</h3>
+            <span class="font-mono text-[11px] font-semibold px-2.5 py-1 rounded-md whitespace-nowrap bg-[#fee2e2] text-[#b91c1c] dark:bg-red-950/70 dark:text-red-300 tabular">Dec 7 &rarr; Dec 24</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 flex-1">
+            <div class="px-5 py-4 bg-white dark:bg-[#0f172a] sm:border-r border-b sm:border-b-0 border-[#f1f5f9] dark:border-slate-800">
+              <p class="font-mono text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#059669] dark:text-emerald-400 mb-2">PROMISED</p>
+              <p class="text-[13.5px] leading-[1.55] text-[#334155] dark:text-slate-300">Dec 7 email confirmed GBP 1,295.11 compensation via bank transfer and collected bank details; Dec 16 chat verified finance had all info (2&ndash;7 business days).</p>
+            </div>
+            <div class="px-5 py-4 bg-[#fff8f8] dark:bg-[#dc2626]/[0.08]">
+              <p class="font-mono text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#dc2626] dark:text-red-400 mb-2">REALITY</p>
+              <p class="text-[13.5px] leading-[1.55] text-[#334155] dark:text-slate-300">No bank transfer was issued. Instead, US$1,731.96 in Wallet travel credit was announced Dec 23 and posted Dec 24.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 6 -->
+        <article class="card-surface print-break-avoid rounded-[14px] bg-white dark:bg-[#0f172a] border border-[#e2e8f0] dark:border-slate-800 shadow-sm overflow-hidden flex flex-col">
+          <div class="flex items-center justify-between gap-3 px-5 py-4 border-b border-[#e2e8f0] dark:border-slate-800">
+            <h3 class="text-[15px] font-bold text-[#0f172a] dark:text-white leading-snug">Re-escalation &amp; Final Refusal</h3>
+            <span class="font-mono text-[11px] font-semibold px-2.5 py-1 rounded-md whitespace-nowrap bg-[#dc2626] text-white tabular">Dec 23 &rarr; Dec 24</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 flex-1">
+            <div class="px-5 py-4 bg-white dark:bg-[#0f172a] sm:border-r border-b sm:border-b-0 border-[#f1f5f9] dark:border-slate-800">
+              <p class="font-mono text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#059669] dark:text-emerald-400 mb-2">PROMISED</p>
+              <p class="text-[13.5px] leading-[1.55] text-[#334155] dark:text-slate-300">Dec 23 chat re-escalated the Dec 7 email to finance with an update expected in 2 to 7 business days.</p>
+            </div>
+            <div class="px-5 py-4 bg-[#fff8f8] dark:bg-[#dc2626]/[0.08]">
+              <p class="font-mono text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#dc2626] dark:text-red-400 mb-2">REALITY</p>
+              <p class="text-[13.5px] leading-[1.55] text-[#334155] dark:text-slate-300">One day later (Dec 24), Booking.com posted the $1,731.96 travel credits and emailed that it cannot convert travel credit to cash, citing &ldquo;changing regulatory standards.&rdquo;</p>
             </div>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- Main Interactive Timeline & Table Section -->
-    <section id="records" class="max-w-6xl mx-auto px-4 sm:px-6 mt-14 mb-16">
+    <!-- Verbatim Editorial Blockquote Callout -->
+    <section id="statement" class="scroll-mt-8 print-break-avoid">
+      <div class="card-surface rounded-xl bg-white dark:bg-[#111c33] border border-[#e2e8f0] dark:border-slate-700/80 border-l-4 border-l-[#dc2626] p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h2 class="font-mono text-xs font-semibold uppercase tracking-widest text-[#dc2626] dark:text-red-400">
+            Booking.com&rsquo;s Final Written Statement &middot; Dec 24, 2026
+          </h2>
+          <span class="font-mono text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#dc2626]/10 text-[#dc2626] dark:bg-red-950/60 dark:text-red-300 tabular">
+            Dec 24, 2026
+          </span>
+        </div>
+
+        <blockquote class="font-serif italic text-base sm:text-lg leading-relaxed text-[#0f172a] dark:text-slate-100">
+          &ldquo;This is to inform you that we raised your concern to our internal team and they are unable to process your request for travel credit to cash credits. We would like to clarify that companies like ours must adapt to changing regulatory standards in the course of the growth of the travel industry in order to ensure that we continue to provide the highest quality of service. By switching to travel credits, we align with these standards and ensure a smooth, secure process for all transactions, which helps us maintain the level of service and security that you rely on.&rdquo;
+        </blockquote>
+
+        <p class="mt-4 text-xs sm:text-sm text-[#475569] dark:text-slate-400">
+          Logged outcome: Markus is disappointed and evaluating next steps.
+        </p>
+      </div>
+    </section>
+
+    <!-- Interactive Case Log (26 Verbatim Entries — Timeline & Table Views) -->
+    <section id="case-log" class="scroll-mt-8">
       <div class="mb-4">
-        <span class="font-mono text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400">Complete Case Record</span>
-        <h2 class="font-display font-bold text-2xl sm:text-3xl tracking-tight text-slate-900 dark:text-white mt-1">
-          Chronological Log (26 Entries)
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#475569] dark:text-slate-400">
+          Complete Record &middot; Verbatim Entries
+        </p>
+        <h2 class="font-serif font-bold text-2xl sm:text-3xl text-[#0f172a] dark:text-white mt-0.5 tabular">
+          Case Log (26 Entries)
         </h2>
       </div>
 
-      <!-- Sticky Controls Bar -->
-      <div class="sticky top-16 z-30 bg-[#F8FAFC]/95 dark:bg-[#0B1120]/95 backdrop-blur-md py-3 -mx-4 px-4 sm:mx-0 sm:px-0 border-b border-slate-200/80 dark:border-slate-800/80 mb-6 no-print">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-          <!-- View Switcher + Sort -->
-          <div class="flex flex-wrap items-center gap-2">
-            <div class="inline-flex p-1 rounded-xl bg-slate-200/80 dark:bg-slate-800">
-              <button id="btnViewTimeline" type="button" onclick="setView('timeline')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer bg-white text-slate-900 shadow-sm dark:bg-slate-700 dark:text-white">
-                Timeline View
-              </button>
-              <button id="btnViewTable" type="button" onclick="setView('table')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
-                Table View
-              </button>
-            </div>
-
-            <button id="sortToggleBtn" type="button" onclick="toggleSort()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/80 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors cursor-pointer">
-              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path d="M7 15l5 5 5-5M7 9l5-5 5 5"></path>
-              </svg>
-              <span id="sortLabel">Oldest First</span>
-            </button>
-          </div>
-
-          <!-- Search Input -->
-          <div class="relative flex-1 lg:max-w-xs">
-            <svg class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <!-- Sticky Controls -->
+      <div class="sticky-controls sticky top-0 z-30 bg-[#f8fafc]/95 dark:bg-[#090f1d]/95 backdrop-blur-md py-3.5 border-b border-[#e2e8f0] dark:border-slate-800 mb-6 no-print">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <!-- Search -->
+          <div class="relative flex-1 md:max-w-md">
+            <svg class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#475569] pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <circle cx="11" cy="11" r="8"></circle>
               <path d="M21 21l-4.35-4.35"></path>
             </svg>
-            <input id="searchInput" type="search" placeholder="Search actions, dates, amounts..." class="w-full pl-9 pr-8 py-1.5 text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-500" />
-            <button id="clearSearchBtn" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-xs font-bold cursor-pointer" aria-label="Clear search">&times;</button>
+            <input id="searchInput" type="search" placeholder="Search dates, actions, amounts, quotes..." class="w-full pl-9 pr-8 py-2 text-xs sm:text-sm rounded-lg border border-[#e2e8f0] dark:border-slate-700 bg-white dark:bg-[#111c33] text-[#0f172a] dark:text-slate-100 placeholder-[#64748b] focus:outline-none focus:ring-2 focus:ring-[#0f172a]/20 dark:focus:ring-sky-400/30 focus:border-[#0f172a] dark:focus:border-sky-400" />
+            <button id="clearSearchBtn" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-[#475569] hover:text-[#0f172a] dark:hover:text-white text-sm font-bold cursor-pointer" aria-label="Clear search">&times;</button>
+          </div>
+
+          <!-- View Toggle -->
+          <div class="flex items-center gap-2 shrink-0">
+            <div class="inline-flex p-1 rounded-lg bg-[#e2e8f0]/80 dark:bg-slate-800">
+              <button id="btnTimeline" type="button" onclick="setView('timeline')" class="px-3 py-1.5 rounded-md text-xs font-semibold transition-all cursor-pointer bg-white text-[#0f172a] shadow-sm dark:bg-[#111c33] dark:text-white">
+                Timeline View
+              </button>
+              <button id="btnTable" type="button" onclick="setView('table')" class="px-3 py-1.5 rounded-md text-xs font-semibold transition-all cursor-pointer text-[#475569] dark:text-slate-300 hover:text-[#0f172a] dark:hover:text-white">
+                Table View
+              </button>
+            </div>
           </div>
         </div>
 
-        <!-- Category Filter Pills + Count -->
+        <!-- Category Filter Pills + Status -->
         <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
-          <div id="filterPills" class="flex flex-wrap items-center gap-1.5"></div>
-          <div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-            <span id="resultCount" class="font-mono">Showing 23 of 23 entries</span>
-            <button id="resetAllBtn" type="button" onclick="resetFilters()" class="hidden text-blue-600 dark:text-blue-400 font-semibold hover:underline cursor-pointer">Clear</button>
+          <div id="categoryPills" class="flex flex-wrap items-center gap-1.5"></div>
+          <div class="flex flex-wrap items-center gap-2 text-xs text-[#475569] dark:text-slate-400">
+            <span id="activeFilterChip" class="hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#0f172a] text-white dark:bg-sky-500 dark:text-[#0f172a] font-semibold text-[11px]"></span>
+            <span id="resultCount" class="font-mono tabular">Showing 26 of 26</span>
+            <button id="resetFiltersBtn" type="button" onclick="resetAllFilters()" class="hidden text-[#dc2626] dark:text-red-400 font-semibold hover:underline cursor-pointer">
+              Reset filters
+            </button>
           </div>
         </div>
       </div>
 
-      <!-- Timeline View Container -->
-      <div id="timelineView" class="space-y-10"></div>
+      <!-- Timeline View -->
+      <div id="timelineView" class="space-y-8"></div>
 
-      <!-- Table View Container -->
+      <!-- Table View -->
       <div id="tableView" class="hidden">
-        <div class="card-surface rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
-          <div class="table-scroll overflow-x-auto">
+        <div class="card-surface rounded-xl bg-white dark:bg-[#111c33] border border-[#e2e8f0] dark:border-slate-700/80 shadow-sm overflow-hidden">
+          <div class="thin-scroll overflow-x-auto">
             <table class="w-full text-left border-collapse min-w-[760px]">
               <thead>
-                <tr class="bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700 text-xs font-display font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
-                  <th class="py-3.5 px-4 w-[130px]">Date</th>
-                  <th class="py-3.5 px-4 w-[210px]">Markus Action</th>
-                  <th class="py-3.5 px-4">Topic / Content</th>
-                  <th class="py-3.5 px-4 w-[32%]">Result</th>
+                <tr class="bg-[#f8fafc] dark:bg-slate-800/70 border-b border-[#e2e8f0] dark:border-slate-700 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#475569] dark:text-slate-300">
+                  <th class="py-3 px-4 w-[124px]">Date</th>
+                  <th class="py-3 px-4 w-[210px]">Markus Action</th>
+                  <th class="py-3 px-4">Topic / Content</th>
+                  <th class="py-3 px-4 w-[31%]">Result</th>
                 </tr>
               </thead>
-              <tbody id="tableBody" class="divide-y divide-slate-200 dark:divide-slate-800 text-sm"></tbody>
+              <tbody id="tableBody" class="divide-y divide-[#e2e8f0] dark:divide-slate-700/70 text-sm"></tbody>
             </table>
           </div>
         </div>
       </div>
 
       <!-- Empty State -->
-      <div id="emptyState" class="hidden rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 bg-white dark:bg-[#111827] p-12 text-center">
-        <p class="font-display font-bold text-slate-800 dark:text-slate-100">No matching entries found</p>
-        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Try adjusting your search query or clearing the active filter.</p>
-        <button type="button" onclick="resetFilters()" class="mt-4 px-4 py-2 rounded-lg bg-slate-900 text-white dark:bg-white dark:text-slate-900 text-xs font-semibold cursor-pointer">
-          Reset Filters
+      <div id="emptyState" class="hidden rounded-xl border border-dashed border-[#e2e8f0] dark:border-slate-700 bg-white dark:bg-[#111c33] p-12 text-center">
+        <p class="font-serif font-bold text-lg text-[#0f172a] dark:text-white">No matching entries found</p>
+        <p class="text-sm text-[#475569] dark:text-slate-400 mt-1">Try adjusting your search query or reset filters to see all 26 documented entries.</p>
+        <button type="button" onclick="resetAllFilters()" class="mt-4 px-4 py-2 rounded-lg bg-[#0f172a] text-white dark:bg-slate-100 dark:text-[#0f172a] text-xs font-semibold cursor-pointer">
+          Reset filters
         </button>
       </div>
     </section>
   </main>
 
   <!-- Footer -->
-  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1322] py-10">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
-      <div class="space-y-1.5">
-        <p class="font-display font-bold text-sm text-slate-900 dark:text-white">
-          Reservation 6178755449 &middot; Covent Garden, London &middot; Case log last updated Dec 24, 2026 &middot; 26 entries documented (total span: 393 days).
-        </p>
-        <p class="text-xs text-slate-500 dark:text-slate-400 font-mono">
-          Dates shown in Central Time (CST/CDT) &bull; No personal payment credentials or bank details displayed.
-        </p>
-      </div>
-
-      <div class="flex flex-wrap items-center gap-2 no-print shrink-0">
-        <button type="button" onclick="copySummary()" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors cursor-pointer">
-          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-          </svg>
+  <footer class="border-t border-[#e2e8f0] dark:border-slate-800 bg-white dark:bg-[#0b1222] py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <p class="font-mono text-xs text-[#475569] dark:text-slate-400 leading-relaxed tabular">
+        Case Dossier &middot; Reservation 6178755449 &middot; Last updated Dec 24, 2026 &middot; 26 documented entries spanning Nov 26, 2025 &ndash; Dec 24, 2026 (121 days since cancellation &middot; 198 days since charge).
+      </p>
+      <div class="flex items-center gap-3 no-print shrink-0">
+        <button type="button" onclick="copySummary()" class="text-xs font-semibold text-[#0f172a] dark:text-sky-400 hover:underline cursor-pointer">
           Copy Summary
         </button>
-        <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg bg-slate-900 text-white dark:bg-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-100 transition-colors cursor-pointer">
-          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path d="M6 9V2h12v7"></path>
-            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
-            <rect x="6" y="14" width="12" height="8"></rect>
-          </svg>
-          Print / Export PDF
+        <span class="text-slate-300 dark:text-slate-700">&middot;</span>
+        <button type="button" onclick="window.print()" class="text-xs font-semibold text-[#0f172a] dark:text-sky-400 hover:underline cursor-pointer">
+          Print / PDF
         </button>
       </div>
     </div>
   </footer>
 
-  <!-- Toast Confirmation -->
-  <div id="toast" class="fixed bottom-6 right-6 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-200 no-print">
-    <div class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 text-xs font-semibold shadow-xl">
-      <svg class="w-4 h-4 text-emerald-400 dark:text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200 no-print">
+    <div class="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#0f172a] text-white dark:bg-slate-100 dark:text-[#0f172a] text-xs font-semibold shadow-lg">
+      <svg class="w-4 h-4 text-[#059669]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
         <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
       </svg>
-      <span>Summary copied to clipboard</span>
+      <span>Plain-text case summary copied to clipboard</span>
     </div>
   </div>
 
   <script>
-    // Exact 23 entries from the Google Doc verbatim
-    const CHAPTERS = {
-      1: { title: '1. Booking & Payment', range: 'Nov 26, 2025 – Jun 9, 2026', color: 'text-teal-700 dark:text-teal-400', dot: 'bg-teal-600' },
-      2: { title: '2. Early Scam Warnings', range: 'Jul 17 – Jul 18, 2026', color: 'text-amber-700 dark:text-amber-400', dot: 'bg-amber-600' },
-      3: { title: '3. Last-Minute Cancellation', range: 'Aug 25 – Aug 29, 2026', color: 'text-red-700 dark:text-red-400', dot: 'bg-red-600' },
-      4: { title: '4. The Refund Loop', range: 'Sep 16 – Dec 16, 2026', color: 'text-indigo-700 dark:text-indigo-400', dot: 'bg-indigo-600' },
-      5: { title: '5. Credit Reversal & Denial', range: 'Dec 23 – Dec 24, 2026', color: 'text-red-700 dark:text-red-400', dot: 'bg-red-600' }
-    };
-
+    // Single source of truth: ALL 26 documented entries verbatim
+    // Categories: 'chat' (7), 'call' (4), 'email' (10), 'action' (5) -> 7+4+10+5 = 26 (exact, zero double-counting)
     const ENTRIES = [
       {
-        id: 1,
+        id: 1, month: '2025-11', phase: 1, category: 'action', dot: 'booking',
         date: 'Nov 26, 2025',
-        category: 'action',
-        chapter: 1,
         action: 'Booked apartment via website',
         topic: 'Apartment for a family trip of six to London',
         results: ['Accommodations booked']
       },
       {
-        id: 2,
+        id: 2, month: '2026-06', phase: 1, category: 'email', dot: 'booking',
         date: 'Jun 9, 2026',
-        category: 'email',
-        chapter: 1,
         action: 'Received email',
         topic: 'Payment has been received',
         results: ['Credit card charged']
       },
       {
-        id: 3,
+        id: 3, month: '2026-07', phase: 1, category: 'chat', dot: 'amber',
         date: 'Jul 17, 2026',
-        category: 'chat',
-        chapter: 2,
-        highlight: 'Warning',
         action: 'Chat w/ Support',
         topic: 'Reported potential scam concerns to support as host did not reply to messages requesting bedroom details/photos and the listing was removed from platforms',
         results: ['Everything is fine', 'We will contact the property']
       },
       {
-        id: 4,
+        id: 4, month: '2026-07', phase: 1, category: 'email', dot: 'booking',
         date: 'Jul 18, 2026',
-        category: 'email',
-        chapter: 2,
         action: 'Received messages from the property',
         topic: 'The messages described the apartment but they were not able to provide pictures.',
         results: ['Feeling a little bit better since there was at least some response']
       },
       {
-        id: 5,
+        id: 5, month: '2026-08', phase: 2, category: 'chat', dot: 'amber',
         date: 'Aug 25, 2026',
-        category: 'chat',
-        chapter: 3,
-        highlight: 'Warning',
         action: 'Chat w/ Support',
         topic: 'Followed up with support to express concern over lack of address or check-in details one day prior to stay',
         results: ['Everything is fine', 'We will contact the property']
       },
       {
-        id: 6,
+        id: 6, month: '2026-08', phase: 2, category: 'chat', dot: 'amber',
         date: 'Aug 25, 2026',
-        category: 'chat',
-        chapter: 3,
-        highlight: 'Warning',
         action: 'Chat w/ Support',
         topic: 'Followed up again several hours later noting still no communication received from property',
         results: ['Everything is fine', 'We will escalate to the property']
       },
       {
-        id: 7,
+        id: 7, month: '2026-08', phase: 2, category: 'email', dot: 'crimson', highlight: 'crimson',
         date: 'Aug 25, 2026',
-        category: 'email',
-        chapter: 3,
-        highlight: 'Critical',
         action: 'Received emails',
         topic: 'The reservation is canceled',
         results: ['We have no place to stay with less than a day to go']
       },
       {
-        id: 8,
+        id: 8, month: '2026-08', phase: 2, category: 'chat', dot: 'amber',
         date: 'Aug 25, 2026',
-        category: 'chat',
-        chapter: 3,
-        highlight: 'Promise',
         action: 'Chat w/ Support',
         topic: 'Requested next steps following cancellation',
         results: [
@@ -675,19 +613,15 @@
         ]
       },
       {
-        id: 9,
+        id: 9, month: '2026-08', phase: 2, category: 'email', dot: 'amber',
         date: 'Aug 25, 2026',
-        category: 'email',
-        chapter: 3,
         action: 'Received emails',
         topic: '£51.34 of travel credit has been added',
         results: []
       },
       {
-        id: 10,
+        id: 10, month: '2026-08', phase: 2, category: 'action', dot: 'emerald', highlight: 'emerald',
         date: 'Aug 25, 2026',
-        category: 'action',
-        chapter: 3,
         action: 'Researched and booked new accommodations',
         topic: 'Was not able to find an apartment in the location and price range and had to a) pay more and b) book three hotel rooms',
         results: [
@@ -697,11 +631,8 @@
         ]
       },
       {
-        id: 11,
+        id: 11, month: '2026-08', phase: 2, category: 'action', dot: 'emerald', highlight: 'emerald',
         date: 'Aug 29, 2026',
-        category: 'action',
-        chapter: 3,
-        highlight: 'Contradiction',
         action: 'Email received and documents uploaded',
         topic: 'Received email requesting proof of extra accommodation costs incurred',
         results: [
@@ -711,10 +642,8 @@
         ]
       },
       {
-        id: 12,
+        id: 12, month: '2026-09', phase: 3, category: 'call', dot: 'amber',
         date: 'Sep 16, 2026',
-        category: 'call',
-        chapter: 4,
         action: 'Call w/ Support',
         topic: 'Inquired about refund status',
         results: [
@@ -723,10 +652,8 @@
         ]
       },
       {
-        id: 13,
+        id: 13, month: '2026-10', phase: 3, category: 'call', dot: 'amber',
         date: 'Oct 2, 2026',
-        category: 'call',
-        chapter: 4,
         action: 'Call w/ Support',
         topic: 'Inquired about refund status',
         results: [
@@ -735,20 +662,15 @@
         ]
       },
       {
-        id: 14,
+        id: 14, month: '2026-10', phase: 3, category: 'action', dot: 'emerald', highlight: 'emerald',
         date: 'Oct 2, 2026',
-        category: 'action',
-        chapter: 4,
         action: 'Sent email with attachment',
         topic: 'Provided screenshot of credit card statement showing original charge',
         results: ['Provided screenshot as email attachment on the same day']
       },
       {
-        id: 15,
+        id: 15, month: '2026-11', phase: 3, category: 'call', dot: 'amber',
         date: 'Nov 6, 2026',
-        category: 'call',
-        chapter: 4,
-        highlight: 'Promise',
         action: 'Call w/ Support',
         topic: 'Inquired about refund status',
         results: [
@@ -757,20 +679,15 @@
         ]
       },
       {
-        id: 16,
+        id: 16, month: '2026-11', phase: 3, category: 'email', dot: 'amber',
         date: 'Nov 6, 2026',
-        category: 'email',
-        chapter: 4,
         action: 'Received email',
         topic: 'While we have reached out to the property, we have not yet received a response from them. Rest assured, we have successfully received your proof of charges, which we will use as a reference for your refund on the cancelled reservation. Stated refunds typically take 7 to 12 business days to process',
         results: []
       },
       {
-        id: 17,
+        id: 17, month: '2026-12', phase: 3, category: 'chat', dot: 'amber',
         date: 'Dec 4, 2026',
-        category: 'chat',
-        chapter: 4,
-        highlight: 'Contradiction',
         action: 'Chat w/ Support',
         topic: 'Inquired about refund status',
         results: [
@@ -779,19 +696,15 @@
         ]
       },
       {
-        id: 18,
+        id: 18, month: '2026-12', phase: 3, category: 'action', dot: 'emerald', highlight: 'emerald',
         date: 'Dec 4, 2026',
-        category: 'action',
-        chapter: 4,
         action: 'Received email & replied with documents',
         topic: 'Email requests to provide the credit card statement with the original charge as well as for the months of August, September and October',
         results: ['Provided credit card statements as attachments on the same day']
       },
       {
-        id: 19,
+        id: 19, month: '2026-12', phase: 3, category: 'call', dot: 'amber',
         date: 'Dec 7, 2026',
-        category: 'call',
-        chapter: 4,
         action: 'Call w/ Support',
         topic: 'Inquired about refund status',
         results: [
@@ -801,30 +714,22 @@
         ]
       },
       {
-        id: 20,
+        id: 20, month: '2026-12', phase: 3, category: 'email', dot: 'emerald', highlight: 'emerald',
         date: 'Dec 7, 2026',
-        category: 'action',
-        chapter: 4,
         action: 'Received email & replied with document',
         topic: 'Email requests to provide the credit card statement with the original charge',
         results: ['Provided credit card statement as attachment on the same day']
       },
       {
-        id: 21,
+        id: 21, month: '2026-12', phase: 3, category: 'email', dot: 'emerald', highlight: 'emerald',
         date: 'Dec 7, 2026',
-        category: 'action',
-        chapter: 4,
-        highlight: 'Agreed',
         action: 'Received email & replied with information',
         topic: 'Email confirming offered compensation payment of GBP 1,295.11 via bank transfer and requesting bank information',
         results: ['Provided bank information on the same day']
       },
       {
-        id: 22,
+        id: 22, month: '2026-12', phase: 3, category: 'chat', dot: 'amber',
         date: 'Dec 16, 2026',
-        category: 'chat',
-        chapter: 4,
-        highlight: 'Promise',
         action: 'Chat w/ Support',
         topic: 'Inquired about refund status',
         results: [
@@ -833,21 +738,15 @@
         ]
       },
       {
-        id: 23,
+        id: 23, month: '2026-12', phase: 4, category: 'email', dot: 'crimson', highlight: 'crimson',
         date: 'Dec 23, 2026',
-        category: 'email',
-        chapter: 5,
-        highlight: 'Critical',
         action: 'Received email',
         topic: 'Notice that US$1,731.96 in Wallet travel credit was earned (~14 business days to post)',
         results: ['Issued Wallet credit instead of the agreed GBP 1,295.11 bank transfer from Dec 7']
       },
       {
-        id: 24,
+        id: 24, month: '2026-12', phase: 4, category: 'chat', dot: 'amber',
         date: 'Dec 23, 2026',
-        category: 'chat',
-        chapter: 5,
-        highlight: 'Warning',
         action: 'Chat w/ Support',
         topic: 'Point out that I am expecting a refund to my credit card or bank account and not as travel credit',
         results: [
@@ -857,72 +756,77 @@
         ]
       },
       {
-        id: 25,
+        id: 25, month: '2026-12', phase: 4, category: 'email', dot: 'crimson', highlight: 'crimson', badge: 'New · Dec 24',
         date: 'Dec 24, 2026',
-        category: 'email',
-        chapter: 5,
-        highlight: 'NewDec24',
         action: 'Received email',
         topic: '$1,731.96 travel credits added to my account',
         results: []
       },
       {
-        id: 26,
+        id: 26, month: '2026-12', phase: 4, category: 'email', dot: 'crimson', highlight: 'crimson', badge: 'Latest · Dec 24', isQuote: true,
         date: 'Dec 24, 2026',
-        category: 'email',
-        chapter: 5,
-        highlight: 'Latest',
-        isBlockquote: true,
         action: 'Received email',
         topic: 'This is to inform you that we raised your concern to our internal team and they are unable to process your request for travel credit to cash credits. We would like to clarify that companies like ours must adapt to changing regulatory standards in the course of the growth of the travel industry in order to ensure that we continue to provide the highest quality of service. By switching to travel credits, we align with these standards and ensure a smooth, secure process for all transactions, which helps us maintain the level of service and security that you rely on.',
         results: ['Markus is disappointed and evaluating next steps']
       }
     ];
 
-    const CATEGORY_META = {
-      all: { label: 'All' },
-      chat: {
-        label: 'Chats',
-        pill: 'bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/50 dark:text-blue-300 dark:border-blue-800',
-        node: 'bg-blue-600 text-white',
-        icon: '<svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>'
-      },
-      call: {
-        label: 'Calls',
-        pill: 'bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800',
-        node: 'bg-indigo-600 text-white',
-        icon: '<svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>'
-      },
-      email: {
-        label: 'Emails & Notices',
-        pill: 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700',
-        node: 'bg-slate-700 dark:bg-slate-600 text-white',
-        icon: '<svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-10 5L2 7"></path></svg>'
-      },
-      action: {
-        label: 'Actions & Docs',
-        pill: 'bg-teal-50 text-teal-700 border-teal-200 dark:bg-teal-950/50 dark:text-teal-300 dark:border-teal-800',
-        node: 'bg-teal-600 text-white',
-        icon: '<svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path><path d="M16 13H8M16 17H8M10 9H8"></path></svg>'
-      }
+    const MONTHS = [
+      { key: '2025-11', label: "Nov '25", milestone: 'Nov 26 · Booked' },
+      { key: '2025-12', label: "Dec '25", milestone: '' },
+      { key: '2026-01', label: "Jan '26", milestone: '' },
+      { key: '2026-02', label: "Feb '26", milestone: '' },
+      { key: '2026-03', label: "Mar '26", milestone: '' },
+      { key: '2026-04', label: "Apr '26", milestone: '' },
+      { key: '2026-05', label: "May '26", milestone: '' },
+      { key: '2026-06', label: "Jun '26", milestone: 'Jun 9 · Charged' },
+      { key: '2026-07', label: "Jul '26", milestone: 'Jul 17 · Scam Flag' },
+      { key: '2026-08', label: "Aug '26", milestone: 'Aug 25 · Canceled & Rebooked' },
+      { key: '2026-09', label: "Sep '26", milestone: 'Sep 16 · Call' },
+      { key: '2026-10', label: "Oct '26", milestone: 'Oct 2 · Call & CC Proof' },
+      { key: '2026-11', label: "Nov '26", milestone: 'Nov 6 · 14-Day Promise' },
+      { key: '2026-12', label: "Dec '26", milestone: 'Dec 4–24 · 10 Events · Denial', isEnd: true }
+    ];
+
+    const PHASES = [
+      { id: 1, title: '1. Booking & Payment', range: 'Nov 26–Jun 9' },
+      { id: 2, title: '2. Early Scam Warnings', range: 'Jul 17–18' },
+      { id: 3, title: '3. Last-Minute Cancellation', range: 'Aug 25–29' },
+      { id: 4, title: '4. The 4-Month Support Loop', range: 'Sep 16–Dec 16' },
+      { id: 5, title: '5. The Credit Switch & Denial', range: 'Dec 23–24' }
+    ];
+
+    const TRACK_DOTS = [
+      { pos: '0%', color: '#0d9488', size: 15, labelTop: 'Nov 26', labelBottom: '2025', topCls: 'text-[#64748b] dark:text-slate-400', botCls: 'text-[#64748b] dark:text-slate-400', align: 'left', entryId: 1, tip: 'Nov 26, 2025: Apartment booked' },
+      { pos: '46%', color: '#0d9488', size: 15, labelTop: 'Jun 9', topCls: 'text-[#64748b] dark:text-slate-400', entryId: 2, tip: 'Jun 9, 2026: Credit card charged' },
+      { pos: '52.5%', color: '#d97706', size: 15, labelBottom: 'Jul 17', botCls: 'text-[#d97706] dark:text-amber-400', entryId: 3, tip: 'Jul 17–18: Scam warning & host reply' },
+      { pos: '58.5%', color: '#dc2626', size: 16, halo: true, labelTop: 'Aug 25 (7 events)', topCls: 'text-[#dc2626] dark:text-red-400 font-bold', entryId: 7, tip: 'Aug 25: Reservation canceled (7 events Aug 25–29)' },
+      { pos: '60.5%', color: '#2563eb', size: 11, entryId: 8, tip: 'Aug 25: Support chat — full refund promised' },
+      { pos: '62%', color: '#dc2626', size: 11, entryId: 10, tip: 'Aug 25: Rebooked 3 hotel rooms' },
+      { pos: '63.5%', color: '#0d9488', size: 11, entryId: 11, tip: 'Aug 29: Uploaded extra-cost documents' },
+      { pos: '68.5%', color: '#4f46e5', size: 14, labelTop: 'Sep 16', topCls: 'text-[#64748b] dark:text-slate-400', entryId: 12, tip: 'Sep 16: Support call — refund status' },
+      { pos: '74.5%', color: '#4f46e5', size: 14, labelTop: 'Oct 2', topCls: 'text-[#64748b] dark:text-slate-400', entryId: 13, tip: 'Oct 2: Support call & CC screenshot sent' },
+      { pos: '80.5%', color: '#059669', size: 15, labelTop: 'Nov 6', topCls: 'text-[#059669] dark:text-emerald-400', entryId: 15, tip: 'Nov 6: 14-day refund payout assured' },
+      { pos: '86.5%', color: '#d97706', size: 15, labelTop: 'Dec 4', topCls: 'text-[#d97706] dark:text-amber-400', entryId: 17, tip: 'Dec 4: Clock reset & 4 months of statements sent' },
+      { pos: '90%', color: '#059669', size: 15, labelBottom: 'Dec 7', botCls: 'text-[#059669] dark:text-emerald-400', entryId: 21, tip: 'Dec 7: Bank transfer GBP 1,295.11 confirmed' },
+      { pos: '95%', color: '#dc2626', size: 15, labelTop: 'Dec 23', topCls: 'text-[#dc2626] dark:text-red-400 font-semibold', entryId: 23, tip: 'Dec 23: Travel credit issued instead of cash' },
+      { pos: '99.5%', color: '#dc2626', size: 16, halo: true, labelBottom: 'Dec 24', botCls: 'text-[#dc2626] dark:text-red-400 font-bold', align: 'right', entryId: 26, tip: 'Dec 24: Credits posted & cash refund denied' }
+    ];
+
+    const CHAPTER_PILL_STYLES = {
+      1: { idle: 'bg-[#f0fdfa] border-[#99f6e4] text-[#115e59] dark:bg-teal-950/40 dark:border-teal-800 dark:text-teal-300', date: 'text-[#475569] dark:text-teal-400/80' },
+      2: { idle: 'bg-[#fef9ec] border-[#fcd34d] text-[#78350f] dark:bg-amber-950/40 dark:border-amber-800 dark:text-amber-300', date: 'text-[#92400e] dark:text-amber-400/80' },
+      3: { idle: 'bg-[#fff1f2] border-[#fecaca] text-[#991b1b] dark:bg-rose-950/40 dark:border-rose-800 dark:text-rose-300', date: 'text-[#b91c1c] dark:text-rose-400/80' },
+      4: { idle: 'bg-[#eef2ff] border-[#c7d2fe] text-[#3730a3] dark:bg-indigo-950/40 dark:border-indigo-800 dark:text-indigo-300', date: 'text-[#4f46e5] dark:text-indigo-400/80' },
+      5: { idle: 'bg-[#dc2626] border-[#dc2626] text-white', date: 'text-white/90' }
     };
 
-    const HIGHLIGHT_STYLES = {
-      Warning: { border: 'border-l-4 border-l-amber-500', badge: 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300', label: 'Turning Point' },
-      Critical: { border: 'border-l-4 border-l-red-600', badge: 'bg-red-600 text-white', label: 'Critical Event' },
-      Contradiction: { border: 'border-l-4 border-l-red-500', badge: 'bg-red-100 text-red-800 dark:bg-red-950/60 dark:text-red-300', label: 'Contradiction' },
-      Promise: { border: 'border-l-4 border-l-emerald-500', badge: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300', label: 'Payout Promise' },
-      Agreed: { border: 'border-l-4 border-l-emerald-600', badge: 'bg-emerald-600 text-white', label: 'Agreed Transfer' },
-      NewDec24: { border: 'border-l-4 border-l-amber-500', badge: 'bg-amber-600 text-white', label: 'New · Dec 24' },
-      Latest: { border: 'border-l-4 border-l-red-600', badge: 'bg-red-600 text-white', label: 'Latest · Dec 24' }
-    };
-
-    let state = {
+    const state = {
       view: 'timeline',
       category: 'all',
-      chapter: null,
-      search: '',
-      sort: 'asc'
+      month: null,
+      phase: null,
+      search: ''
     };
 
     function escapeHtml(str) {
@@ -933,97 +837,146 @@
         .replace(/"/g, '&quot;');
     }
 
-    function getCategoryCounts() {
-      return {
-        all: ENTRIES.length,
-        chat: ENTRIES.filter(e => e.category === 'chat').length,
-        call: ENTRIES.filter(e => e.category === 'call').length,
-        email: ENTRIES.filter(e => e.category === 'email').length,
-        action: ENTRIES.filter(e => e.category === 'action').length
-      };
+    function renderEscalationStrip() {
+      const dotsEl = document.getElementById('trackDots');
+      dotsEl.innerHTML = TRACK_DOTS.map(d => {
+        const alignTop = d.align === 'left' ? 'left-0 translate-x-0' : d.align === 'right' ? 'right-0 translate-x-0' : 'left-1/2 -translate-x-1/2';
+        const haloStyle = d.halo ? 'box-shadow: 0 0 0 5px rgba(220,38,38,0.22);' : '';
+        return `
+          <button
+            type="button"
+            onclick="jumpToEntry(${d.entryId})"
+            class="dot-marker absolute top-1/2 -translate-y-1/2 -translate-x-1/2 rounded-full border-[2.5px] border-white dark:border-[#111c33] cursor-pointer transition-transform hover:scale-125 focus:outline-none z-10"
+            style="left: ${d.pos}; width: ${d.size}px; height: ${d.size}px; background: ${d.color}; ${haloStyle}"
+            aria-label="${escapeHtml(d.tip)}"
+          >
+            <span class="dot-tooltip opacity-0 translate-y-1 transition-all duration-150 pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 z-30 whitespace-nowrap px-2.5 py-1 rounded bg-[#0f172a] text-white dark:bg-slate-100 dark:text-[#0f172a] font-mono text-[10px] font-medium shadow-lg">
+              ${escapeHtml(d.tip)}
+            </span>
+            ${d.labelTop ? `<span class="absolute -top-7 ${alignTop} font-mono text-[11px] font-medium whitespace-nowrap pointer-events-none ${d.topCls}">${escapeHtml(d.labelTop)}</span>` : ''}
+            ${d.labelBottom ? `<span class="absolute top-6 ${alignTop} font-mono text-[11px] font-medium whitespace-nowrap pointer-events-none ${d.botCls}">${escapeHtml(d.labelBottom)}</span>` : ''}
+          </button>
+        `;
+      }).join('');
+
+      // Render 5 Chapter Filter Pills directly beneath the track
+      const pillsEl = document.getElementById('chapterPills');
+      const pillsHtml = PHASES.map(p => {
+        const st = CHAPTER_PILL_STYLES[p.id];
+        const active = state.phase === p.id;
+        const ring = active ? 'ring-2 ring-offset-2 ring-[#0f172a] dark:ring-sky-400 dark:ring-offset-[#111c33]' : '';
+        return `
+          <button
+            type="button"
+            onclick="filterByPhase(${p.id})"
+            class="inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs sm:text-[13px] font-semibold transition-all cursor-pointer ${st.idle} ${ring}"
+          >
+            <span>${escapeHtml(p.title)}</span>
+            <span class="font-mono text-[11px] font-medium ${st.date} tabular">${escapeHtml(p.range)}</span>
+          </button>
+        `;
+      }).join('');
+
+      const resetLink = state.phase
+        ? `<button type="button" onclick="resetAllFilters()" class="ml-1 text-xs font-semibold text-[#dc2626] dark:text-red-400 hover:underline cursor-pointer">Show all chapters</button>`
+        : '';
+
+      pillsEl.innerHTML = pillsHtml + resetLink;
     }
 
-    function renderFilterPills() {
-      const counts = getCategoryCounts();
-      const container = document.getElementById('filterPills');
-      const keys = ['all', 'chat', 'call', 'email', 'action'];
-      container.innerHTML = keys.map(key => {
-        const active = state.category === key && !state.chapter;
-        const base = active
-          ? 'bg-slate-900 text-white border-slate-900 dark:bg-white dark:text-slate-900 dark:border-white'
-          : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50 dark:bg-slate-800/80 dark:text-slate-300 dark:border-slate-700 dark:hover:bg-slate-700';
-        return `<button type="button" onclick="setCategory('${key}')" class="px-3 py-1 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${base}">
-          ${CATEGORY_META[key].label} <span class="font-mono opacity-75">(${counts[key]})</span>
+    function jumpToEntry(id) {
+      resetAllFilters();
+      document.getElementById('case-log').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderCategoryPills() {
+      const container = document.getElementById('categoryPills');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const count = cat.key === 'all'
+          ? ENTRIES.length
+          : ENTRIES.filter(e => e.category === cat.key).length;
+        const active = state.category === cat.key && !state.month && !state.phase;
+        const cls = active
+          ? 'bg-[#0f172a] text-white border-[#0f172a] dark:bg-slate-100 dark:text-[#0f172a] dark:border-slate-100'
+          : 'bg-white text-[#475569] border-[#e2e8f0] hover:text-[#0f172a] hover:border-[#0f172a]/40 dark:bg-[#111c33] dark:text-slate-300 dark:border-slate-700';
+
+        return `<button type="button" onclick="setCategory('${cat.key}')" class="px-3 py-1 rounded-full text-xs font-semibold border transition-colors cursor-pointer tabular ${cls}">
+          ${escapeHtml(cat.label)} <span class="opacity-75 font-mono">(${count})</span>
         </button>`;
       }).join('');
     }
 
     function getFilteredEntries() {
       const q = state.search.trim().toLowerCase();
-      let list = ENTRIES.filter(entry => {
-        if (state.category !== 'all' && entry.category !== state.category) return false;
-        if (state.chapter && entry.chapter !== state.chapter) return false;
+      return ENTRIES.filter(e => {
+        if (state.month && e.month !== state.month) return false;
+        if (state.phase && e.phase !== state.phase) return false;
+        if (state.category !== 'all' && e.category !== state.category) return false;
         if (!q) return true;
-        const hay = [entry.date, entry.action, entry.topic, entry.results.join(' '), entry.highlight || ''].join(' ').toLowerCase();
+        const hay = [e.date, e.action, e.topic, e.results.join(' '), e.badge || ''].join(' ').toLowerCase();
         return hay.includes(q);
       });
-      if (state.sort === 'desc') {
-        list = [...list].reverse();
-      }
-      return list;
     }
 
     function renderTimeline(list) {
       const container = document.getElementById('timelineView');
-      const groups = [];
+      const grouped = [];
       list.forEach(entry => {
-        let g = groups[groups.length - 1];
-        if (!g || g.chapter !== entry.chapter) {
-          g = { chapter: entry.chapter, items: [] };
-          groups.push(g);
+        let g = grouped[grouped.length - 1];
+        if (!g || g.phase !== entry.phase) {
+          g = { phase: entry.phase, items: [] };
+          grouped.push(g);
         }
         g.items.push(entry);
       });
 
-      container.innerHTML = groups.map(group => {
-        const ch = CHAPTERS[group.chapter];
-        const itemsHtml = group.items.map(entry => {
-          const cat = CATEGORY_META[entry.category];
-          const hl = entry.highlight ? HIGHLIGHT_STYLES[entry.highlight] : null;
-          const nodeClass = entry.highlight === 'Critical' ? 'bg-red-600 text-white' : cat.node;
+      container.innerHTML = grouped.map(group => {
+        const phase = PHASES.find(p => p.id === group.phase);
+        const cards = group.items.map(entry => {
+          const leftAccent = entry.highlight === 'crimson'
+            ? 'border-l-4 border-l-[#dc2626]'
+            : entry.highlight === 'emerald'
+              ? 'border-l-4 border-l-[#059669]'
+              : '';
+          const dotColor = DOT_COLORS[entry.dot] || DOT_COLORS.booking;
+
+          const badgeHtml = entry.badge
+            ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold tabular ${entry.id === 26 ? 'bg-[#dc2626] text-white' : 'bg-[#dc2626]/10 text-[#dc2626] border border-[#dc2626]/25 dark:bg-red-950/60 dark:text-red-300'}">${escapeHtml(entry.badge)}</span>`
+            : '';
+
           const resultsHtml = entry.results.length
-            ? `<ul class="mt-2 space-y-1.5 text-sm text-slate-700 dark:text-slate-300">
-                ${entry.results.map(r => `<li class="flex items-start gap-2"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-slate-400 dark:bg-slate-500 shrink-0"></span><span>${escapeHtml(r)}</span></li>`).join('')}
+            ? `<ul class="space-y-1.5 text-sm text-[#0f172a] dark:text-slate-200">
+                ${entry.results.map(r => `<li class="flex items-start gap-2"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#475569] dark:bg-slate-500 shrink-0"></span><span>${escapeHtml(r)}</span></li>`).join('')}
               </ul>`
-            : `<p class="mt-2 text-xs font-mono text-slate-400 italic">&mdash;</p>`;
+            : `<p class="font-mono text-xs text-[#475569] dark:text-slate-500">&mdash;</p>`;
+
+          const topicHtml = entry.isQuote
+            ? `<blockquote class="font-serif italic text-sm sm:text-[15px] leading-relaxed pl-3.5 py-1 border-l-2 border-[#dc2626] text-[#0f172a] dark:text-slate-200">&ldquo;${escapeHtml(entry.topic)}&rdquo;</blockquote>`
+            : `<p class="text-sm leading-relaxed text-[#0f172a] dark:text-slate-200">${escapeHtml(entry.topic)}</p>`;
 
           return `
-            <div class="relative pl-10 sm:pl-12 print-break-inside-avoid">
-              <div class="absolute left-0 top-1.5 w-7 h-7 rounded-full flex items-center justify-center ring-4 ring-[#F8FAFC] dark:ring-[#0B1120] ${nodeClass}">
-                ${cat.icon}
-              </div>
-              <article class="card-surface rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 ${hl ? hl.border : ''} p-4 sm:p-5 shadow-sm hover:shadow-md transition-shadow">
+            <div class="relative pl-7 sm:pl-9 print-break-avoid">
+              <span class="absolute left-0 top-5 w-3 h-3 rounded-full ring-4 ring-[#f8fafc] dark:ring-[#090f1d] ${dotColor}"></span>
+              <article class="card-surface rounded-xl bg-white dark:bg-[#111c33] border border-[#e2e8f0] dark:border-slate-700/80 ${leftAccent} p-4 sm:p-5 shadow-sm">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                   <div class="flex flex-wrap items-center gap-2">
-                    <span class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-200">${escapeHtml(entry.date)}</span>
-                    <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full border ${cat.pill}">${escapeHtml(cat.label)}</span>
-                    ${hl ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full ${hl.badge}">${hl.label}</span>` : ''}
+                    <span class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-[#f8fafc] dark:bg-slate-800 text-[#0f172a] dark:text-slate-200 border border-[#e2e8f0] dark:border-slate-700 tabular">${escapeHtml(entry.date)}</span>
+                    ${badgeHtml}
                   </div>
-                  <span class="font-mono text-[11px] text-slate-400">#${entry.id}</span>
+                  <span class="font-mono text-[11px] text-[#475569] dark:text-slate-500 tabular">#${entry.id}</span>
                 </div>
 
-                <h4 class="font-display font-bold text-base text-slate-900 dark:text-white leading-snug">${escapeHtml(entry.action)}</h4>
+                <h4 class="font-serif font-bold text-base sm:text-[17px] text-[#0f172a] dark:text-white leading-snug">
+                  ${escapeHtml(entry.action)}
+                </h4>
 
-                <div class="mt-3 grid grid-cols-1 md:grid-cols-12 gap-4 pt-3 border-t border-slate-100 dark:border-slate-800/80">
+                <div class="mt-3 pt-3 border-t border-[#e2e8f0] dark:border-slate-700/70 grid grid-cols-1 md:grid-cols-12 gap-4">
                   <div class="md:col-span-7">
-                    <p class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-400 mb-1">Topic / Content</p>
-                    ${entry.isBlockquote
-                      ? `<blockquote class="mt-1 pl-4 py-2 border-l-2 border-red-400 dark:border-red-500 bg-red-50/40 dark:bg-red-950/20 rounded-r-lg text-sm italic text-slate-700 dark:text-slate-300 leading-relaxed">&ldquo;${escapeHtml(entry.topic)}&rdquo;</blockquote>`
-                      : `<p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${escapeHtml(entry.topic)}</p>`
-                    }
+                    <p class="font-mono text-[10px] font-semibold uppercase tracking-widest text-[#475569] dark:text-slate-400 mb-1">Topic / Content</p>
+                    ${topicHtml}
                   </div>
-                  <div class="md:col-span-5 md:border-l md:border-slate-100 dark:md:border-slate-800/80 md:pl-4">
-                    <p class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-400 mb-1">Result</p>
+                  <div class="md:col-span-5 md:border-l md:border-[#e2e8f0] dark:md:border-slate-700/70 md:pl-4">
+                    <p class="font-mono text-[10px] font-semibold uppercase tracking-widest text-[#475569] dark:text-slate-400 mb-1">Result</p>
                     ${resultsHtml}
                   </div>
                 </div>
@@ -1033,17 +986,14 @@
         }).join('');
 
         return `
-          <div id="chapter-${group.chapter}" class="scroll-mt-36">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-2 border-b border-slate-200 dark:border-slate-800">
-              <div class="flex items-center gap-2.5">
-                <span class="w-2.5 h-2.5 rounded-full ${ch.dot}"></span>
-                <h3 class="font-display font-bold text-lg ${ch.color}">${ch.title}</h3>
-              </div>
-              <span class="font-mono text-xs text-slate-500 dark:text-slate-400">${ch.range}</span>
+          <div>
+            <div class="flex flex-wrap items-baseline justify-between gap-2 mb-4 pb-2 border-b border-[#e2e8f0] dark:border-slate-800">
+              <h3 class="font-serif font-bold text-lg text-[#0f172a] dark:text-white">${escapeHtml(phase.title)}</h3>
+              <span class="font-mono text-xs text-[#475569] dark:text-slate-400 tabular">${escapeHtml(phase.range)}</span>
             </div>
             <div class="relative space-y-4">
-              <div class="absolute left-[13px] top-3 bottom-3 w-0.5 bg-slate-200 dark:bg-slate-800"></div>
-              ${itemsHtml}
+              <div class="absolute left-[5px] top-4 bottom-4 w-[2px] bg-[#e2e8f0] dark:bg-slate-800"></div>
+              ${cards}
             </div>
           </div>
         `;
@@ -1053,20 +1003,23 @@
     function renderTable(list) {
       const tbody = document.getElementById('tableBody');
       tbody.innerHTML = list.map(entry => {
-        const hl = entry.highlight ? HIGHLIGHT_STYLES[entry.highlight] : null;
-        const resultsHtml = entry.results.length
-          ? `<ul class="space-y-1 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
-              ${entry.results.map(r => `<li class="flex items-start gap-2"><span class="mt-1.5 w-1 h-1 rounded-full bg-slate-400 shrink-0"></span><span>${escapeHtml(r)}</span></li>`).join('')}
-            </ul>`
+        const badgeHtml = entry.badge
+          ? `<span class="inline-block mt-1 px-1.5 py-0.5 rounded text-[10px] font-mono font-semibold tabular ${entry.id === 26 ? 'bg-[#dc2626] text-white' : 'bg-[#dc2626]/10 text-[#dc2626] dark:bg-red-950/60 dark:text-red-300'}">${escapeHtml(entry.badge)}</span>`
           : '';
+        const resultsHtml = entry.results.length
+          ? `<ul class="space-y-1 text-xs sm:text-sm text-[#0f172a] dark:text-slate-200">
+              ${entry.results.map(r => `<li class="flex items-start gap-1.5"><span class="mt-1.5 w-1 h-1 rounded-full bg-[#475569] shrink-0"></span><span>${escapeHtml(r)}</span></li>`).join('')}
+            </ul>`
+          : `<span class="font-mono text-xs text-[#475569]">&mdash;</span>`;
+
         return `
-          <tr class="hover:bg-slate-50/90 dark:hover:bg-slate-800/40 transition-colors align-top">
-            <td class="py-3.5 px-4 font-mono text-xs font-medium text-slate-800 dark:text-slate-200 whitespace-nowrap">${escapeHtml(entry.date)}</td>
+          <tr class="align-top hover:bg-[#f8fafc] dark:hover:bg-slate-800/40 transition-colors">
+            <td class="py-3.5 px-4 font-mono text-xs font-medium text-[#0f172a] dark:text-slate-200 whitespace-nowrap tabular">${escapeHtml(entry.date)}</td>
             <td class="py-3.5 px-4">
-              <div class="font-semibold text-xs sm:text-sm text-slate-900 dark:text-white">${escapeHtml(entry.action)}</div>
-              ${hl ? `<span class="inline-block mt-1 text-[10px] font-semibold px-1.5 py-0.5 rounded ${hl.badge}">${hl.label}</span>` : ''}
+              <div class="font-semibold text-xs sm:text-sm text-[#0f172a] dark:text-white">${escapeHtml(entry.action)}</div>
+              ${badgeHtml}
             </td>
-            <td class="py-3.5 px-4 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${escapeHtml(entry.topic)}</td>
+            <td class="py-3.5 px-4 text-xs sm:text-sm text-[#0f172a] dark:text-slate-200 leading-relaxed">${escapeHtml(entry.topic)}</td>
             <td class="py-3.5 px-4">${resultsHtml}</td>
           </tr>
         `;
@@ -1075,18 +1028,30 @@
 
     function render() {
       const list = getFilteredEntries();
+      renderEscalationStrip();
+      renderCategoryPills();
+
+      document.getElementById('resultCount').textContent = `Showing ${list.length} of ${ENTRIES.length}`;
+      const hasFilters = state.category !== 'all' || state.month !== null || state.phase !== null || state.search.trim() !== '';
+      document.getElementById('resetFiltersBtn').classList.toggle('hidden', !hasFilters);
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', state.search.trim() === '');
+
+      const chip = document.getElementById('activeFilterChip');
+      if (state.month) {
+        const m = MONTHS.find(item => item.key === state.month);
+        chip.textContent = `Month: ${m ? m.label : state.month}`;
+        chip.classList.remove('hidden');
+      } else if (state.phase) {
+        const p = PHASES.find(item => item.id === state.phase);
+        chip.textContent = p.title;
+        chip.classList.remove('hidden');
+      } else {
+        chip.classList.add('hidden');
+      }
+
       const timelineEl = document.getElementById('timelineView');
       const tableEl = document.getElementById('tableView');
       const emptyEl = document.getElementById('emptyState');
-      const countEl = document.getElementById('resultCount');
-      const resetEl = document.getElementById('resetAllBtn');
-
-      renderFilterPills();
-      countEl.textContent = `Showing ${list.length} of ${ENTRIES.length} entries`;
-
-      const hasFilter = state.category !== 'all' || state.chapter !== null || state.search.trim() !== '';
-      resetEl.classList.toggle('hidden', !hasFilter);
-      document.getElementById('clearSearchBtn').classList.toggle('hidden', state.search.trim() === '');
 
       if (list.length === 0) {
         timelineEl.classList.add('hidden');
@@ -1105,10 +1070,10 @@
 
     function setView(view) {
       state.view = view;
-      const btnT = document.getElementById('btnViewTimeline');
-      const btnTb = document.getElementById('btnViewTable');
-      const activeCls = ['bg-white', 'text-slate-900', 'shadow-sm', 'dark:bg-slate-700', 'dark:text-white'];
-      const idleCls = ['text-slate-600', 'dark:text-slate-300'];
+      const btnT = document.getElementById('btnTimeline');
+      const btnTb = document.getElementById('btnTable');
+      const activeCls = ['bg-white', 'text-[#0f172a]', 'shadow-sm', 'dark:bg-[#111c33]', 'dark:text-white'];
+      const idleCls = ['text-[#475569]', 'dark:text-slate-300'];
 
       if (view === 'timeline') {
         btnT.classList.add(...activeCls); btnT.classList.remove(...idleCls);
@@ -1122,38 +1087,45 @@
 
     function setCategory(cat) {
       state.category = cat;
-      state.chapter = null;
+      state.month = null;
+      state.phase = null;
       render();
     }
 
-    function jumpToChapter(chapterNum) {
-      state.view = 'timeline';
+    function filterByMonth(monthKey) {
+      state.month = state.month === monthKey ? null : monthKey;
+      state.phase = null;
       state.category = 'all';
-      state.chapter = chapterNum;
-      state.search = '';
-      document.getElementById('searchInput').value = '';
-      setView('timeline');
-      const target = document.getElementById(`chapter-${chapterNum}`);
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      render();
+      if (state.month) {
+        document.getElementById('case-log').scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     }
 
-    function toggleSort() {
-      state.sort = state.sort === 'asc' ? 'desc' : 'asc';
-      document.getElementById('sortLabel').textContent = state.sort === 'asc' ? 'Oldest First' : 'Newest First';
+    function clearMonthFilter() {
+      state.month = null;
       render();
     }
 
-    function resetFilters() {
+    function filterByPhase(phaseId) {
+      state.phase = state.phase === phaseId ? null : phaseId;
+      state.month = null;
       state.category = 'all';
-      state.chapter = null;
+      render();
+      if (state.phase) {
+        document.getElementById('case-log').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function resetAllFilters() {
+      state.category = 'all';
+      state.month = null;
+      state.phase = null;
       state.search = '';
       document.getElementById('searchInput').value = '';
       render();
     }
 
-    // Search input handlers
     const searchInput = document.getElementById('searchInput');
     searchInput.addEventListener('input', (e) => {
       state.search = e.target.value;
@@ -1166,69 +1138,56 @@
       render();
     });
 
-    // Dark/Light Theme Toggle
+    // Dark / Light mode toggle
     const themeToggle = document.getElementById('themeToggle');
-    if (localStorage.getItem('refund-theme') === 'dark') {
-      document.documentElement.classList.add('dark');
-    }
+    try {
+      if (localStorage.getItem('case-dossier-theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) { /* Ignore storage errors */ }
+
     themeToggle.addEventListener('click', () => {
       const isDark = document.documentElement.classList.toggle('dark');
-      localStorage.setItem('refund-theme', isDark ? 'dark' : 'light');
+      try {
+        localStorage.setItem('case-dossier-theme', isDark ? 'dark' : 'light');
+      } catch (e) { /* Ignore storage errors */ }
     });
 
-    // Copy Markdown Summary (uses execCommand fallback for iFrame safety)
+    // Copy Summary (iframe-safe document.execCommand('copy'))
     function copySummary() {
       const lines = [
-        '# Booking.com Refund — Refund Journey',
-        'Reservation 6178755449 — Covent Garden (London, Aug 26–29, 2026)',
-        'Status (Dec 24, 2026): Cash refund denied. US$1,731.96 issued as Wallet travel credit instead of the agreed GBP 1,295.11 bank transfer. Markus is disappointed and evaluating next steps.',
+        'BOOKING.COM REFUND — REFUND JOURNEY',
+        'CASE DOSSIER · RESERVATION 6178755449',
+        'Covent Garden (London, Aug 26–29, 2026) · Prepaid £1,295.11 ($1,731.96)',
+        'Status: Travel Credit Issued · Cash Refund Denied (Dec 24, 2026)',
+        'Metrics: 26 Entries | 11 Contacts (7 chats · 4 phone calls) | 121 Days since cancellation | 198 Days since charge | 5 Submissions',
         '',
-        '| Date | Markus Action | Topic / Content | Result |',
-        '| :--- | :--- | :--- | :--- |'
+        'Timeline (26 entries verbatim):'
       ];
       ENTRIES.forEach(e => {
-        const res = e.results.map(r => `- ${r}`).join(' ');
-        lines.push(`| ${e.date} | ${e.action} | ${e.topic} | ${res} |`);
+        const res = e.results.length ? ' | Result: ' + e.results.join('; ') : '';
+        lines.push(`- ${e.date}: ${e.action} — ${e.topic}${res}`);
       });
-      const text = lines.join('\n');
 
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
+      const ta = document.createElement('textarea');
+      ta.value = lines.join('\n');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
       try {
         document.execCommand('copy');
-        showToast();
-      } catch (err) {
-        // Silent fallback
-      }
-      document.body.removeChild(textarea);
+        const toast = document.getElementById('toast');
+        toast.classList.remove('opacity-0', 'translate-y-2');
+        toast.classList.add('opacity-100', 'translate-y-0');
+        setTimeout(() => {
+          toast.classList.add('opacity-0', 'translate-y-2');
+          toast.classList.remove('opacity-100', 'translate-y-0');
+        }, 2500);
+      } catch (err) { /* Silent fallback */ }
+      document.body.removeChild(ta);
     }
     document.getElementById('copySummaryBtn').addEventListener('click', copySummary);
-
-    function showToast() {
-      const toast = document.getElementById('toast');
-      toast.classList.remove('opacity-0', 'translate-y-3');
-      toast.classList.add('opacity-100', 'translate-y-0');
-      setTimeout(() => {
-        toast.classList.add('opacity-0', 'translate-y-3');
-        toast.classList.remove('opacity-100', 'translate-y-0');
-      }, 2400);
-    }
-
-    // Subtle Scroll Reveal
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.08 });
-
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
     // Initial render
     render();
