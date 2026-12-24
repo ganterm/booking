@@ -241,19 +241,6 @@
       </div>
     </section>
 
-    <!-- 13-Month Escalation Strip (Classic Horizontal Track through Dec 24, 2026) -->
-    <section id="escalation" class="scroll-mt-8 print-break-avoid">
-      <div class="card-surface rounded-xl bg-white dark:bg-[#111c33] border border-[#e2e8f0] dark:border-slate-700/80 p-5 sm:p-7 shadow-sm">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
-          <div>
-            <p class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#475569] dark:text-slate-400">
-              Chronological Overview &middot; Click Any Month to Filter
-            </p>
-            <h2 class="font-serif font-bold text-2xl text-[#0f172a] dark:text-white mt-0.5">
-              13-Month Escalation Strip
-            </h2>
-            <p class="text-xs sm:text-sm text-[#475569] dark:text-slate-400 mt-1 tabular">
-              Nov 26, 2025 &ndash; Dec 24, 2026 &middot; 26 documented events spanning every month through the final Dec 24 email
     <!-- 13-Month Escalation Strip (Original Horizontal Format — Including Dec 24) -->
     <section id="escalation" class="scroll-mt-8 print-break-avoid">
       <div class="card-surface rounded-2xl bg-white dark:bg-[#111c33] border border-[#e2e8f0] dark:border-slate-700/80 px-6 py-7 sm:px-8 sm:py-7 shadow-sm">
@@ -566,42 +553,42 @@
         results: ['Credit card charged']
       },
       {
-        id: 3, month: '2026-07', phase: 1, category: 'chat', dot: 'amber',
+        id: 3, month: '2026-07', phase: 2, category: 'chat', dot: 'amber',
         date: 'Jul 17, 2026',
         action: 'Chat w/ Support',
         topic: 'Reported potential scam concerns to support as host did not reply to messages requesting bedroom details/photos and the listing was removed from platforms',
         results: ['Everything is fine', 'We will contact the property']
       },
       {
-        id: 4, month: '2026-07', phase: 1, category: 'email', dot: 'booking',
+        id: 4, month: '2026-07', phase: 2, category: 'email', dot: 'booking',
         date: 'Jul 18, 2026',
         action: 'Received messages from the property',
         topic: 'The messages described the apartment but they were not able to provide pictures.',
         results: ['Feeling a little bit better since there was at least some response']
       },
       {
-        id: 5, month: '2026-08', phase: 2, category: 'chat', dot: 'amber',
+        id: 5, month: '2026-08', phase: 3, category: 'chat', dot: 'amber',
         date: 'Aug 25, 2026',
         action: 'Chat w/ Support',
         topic: 'Followed up with support to express concern over lack of address or check-in details one day prior to stay',
         results: ['Everything is fine', 'We will contact the property']
       },
       {
-        id: 6, month: '2026-08', phase: 2, category: 'chat', dot: 'amber',
+        id: 6, month: '2026-08', phase: 3, category: 'chat', dot: 'amber',
         date: 'Aug 25, 2026',
         action: 'Chat w/ Support',
         topic: 'Followed up again several hours later noting still no communication received from property',
         results: ['Everything is fine', 'We will escalate to the property']
       },
       {
-        id: 7, month: '2026-08', phase: 2, category: 'email', dot: 'crimson', highlight: 'crimson',
+        id: 7, month: '2026-08', phase: 3, category: 'email', dot: 'crimson', highlight: 'crimson',
         date: 'Aug 25, 2026',
         action: 'Received emails',
         topic: 'The reservation is canceled',
         results: ['We have no place to stay with less than a day to go']
       },
       {
-        id: 8, month: '2026-08', phase: 2, category: 'chat', dot: 'amber',
+        id: 8, month: '2026-08', phase: 3, category: 'chat', dot: 'amber',
         date: 'Aug 25, 2026',
         action: 'Chat w/ Support',
         topic: 'Requested next steps following cancellation',
@@ -613,14 +600,14 @@
         ]
       },
       {
-        id: 9, month: '2026-08', phase: 2, category: 'email', dot: 'amber',
+        id: 9, month: '2026-08', phase: 3, category: 'email', dot: 'amber',
         date: 'Aug 25, 2026',
         action: 'Received emails',
         topic: '£51.34 of travel credit has been added',
         results: []
       },
       {
-        id: 10, month: '2026-08', phase: 2, category: 'action', dot: 'emerald', highlight: 'emerald',
+        id: 10, month: '2026-08', phase: 3, category: 'action', dot: 'emerald', highlight: 'emerald',
         date: 'Aug 25, 2026',
         action: 'Researched and booked new accommodations',
         topic: 'Was not able to find an apartment in the location and price range and had to a) pay more and b) book three hotel rooms',
@@ -631,7 +618,7 @@
         ]
       },
       {
-        id: 11, month: '2026-08', phase: 2, category: 'action', dot: 'emerald', highlight: 'emerald',
+        id: 11, month: '2026-08', phase: 3, category: 'action', dot: 'emerald', highlight: 'emerald',
         date: 'Aug 29, 2026',
         action: 'Email received and documents uploaded',
         topic: 'Received email requesting proof of extra accommodation costs incurred',
@@ -642,7 +629,7 @@
         ]
       },
       {
-        id: 12, month: '2026-09', phase: 3, category: 'call', dot: 'amber',
+        id: 12, month: '2026-09', phase: 4, category: 'call', dot: 'amber',
         date: 'Sep 16, 2026',
         action: 'Call w/ Support',
         topic: 'Inquired about refund status',
@@ -652,7 +639,7 @@
         ]
       },
       {
-        id: 13, month: '2026-10', phase: 3, category: 'call', dot: 'amber',
+        id: 13, month: '2026-10', phase: 4, category: 'call', dot: 'amber',
         date: 'Oct 2, 2026',
         action: 'Call w/ Support',
         topic: 'Inquired about refund status',
@@ -662,14 +649,14 @@
         ]
       },
       {
-        id: 14, month: '2026-10', phase: 3, category: 'action', dot: 'emerald', highlight: 'emerald',
+        id: 14, month: '2026-10', phase: 4, category: 'action', dot: 'emerald', highlight: 'emerald',
         date: 'Oct 2, 2026',
         action: 'Sent email with attachment',
         topic: 'Provided screenshot of credit card statement showing original charge',
         results: ['Provided screenshot as email attachment on the same day']
       },
       {
-        id: 15, month: '2026-11', phase: 3, category: 'call', dot: 'amber',
+        id: 15, month: '2026-11', phase: 4, category: 'call', dot: 'amber',
         date: 'Nov 6, 2026',
         action: 'Call w/ Support',
         topic: 'Inquired about refund status',
@@ -679,14 +666,14 @@
         ]
       },
       {
-        id: 16, month: '2026-11', phase: 3, category: 'email', dot: 'amber',
+        id: 16, month: '2026-11', phase: 4, category: 'email', dot: 'amber',
         date: 'Nov 6, 2026',
         action: 'Received email',
         topic: 'While we have reached out to the property, we have not yet received a response from them. Rest assured, we have successfully received your proof of charges, which we will use as a reference for your refund on the cancelled reservation. Stated refunds typically take 7 to 12 business days to process',
         results: []
       },
       {
-        id: 17, month: '2026-12', phase: 3, category: 'chat', dot: 'amber',
+        id: 17, month: '2026-12', phase: 4, category: 'chat', dot: 'amber',
         date: 'Dec 4, 2026',
         action: 'Chat w/ Support',
         topic: 'Inquired about refund status',
@@ -696,14 +683,14 @@
         ]
       },
       {
-        id: 18, month: '2026-12', phase: 3, category: 'action', dot: 'emerald', highlight: 'emerald',
+        id: 18, month: '2026-12', phase: 4, category: 'action', dot: 'emerald', highlight: 'emerald',
         date: 'Dec 4, 2026',
         action: 'Received email & replied with documents',
         topic: 'Email requests to provide the credit card statement with the original charge as well as for the months of August, September and October',
         results: ['Provided credit card statements as attachments on the same day']
       },
       {
-        id: 19, month: '2026-12', phase: 3, category: 'call', dot: 'amber',
+        id: 19, month: '2026-12', phase: 4, category: 'call', dot: 'amber',
         date: 'Dec 7, 2026',
         action: 'Call w/ Support',
         topic: 'Inquired about refund status',
@@ -714,21 +701,21 @@
         ]
       },
       {
-        id: 20, month: '2026-12', phase: 3, category: 'email', dot: 'emerald', highlight: 'emerald',
+        id: 20, month: '2026-12', phase: 4, category: 'email', dot: 'emerald', highlight: 'emerald',
         date: 'Dec 7, 2026',
         action: 'Received email & replied with document',
         topic: 'Email requests to provide the credit card statement with the original charge',
         results: ['Provided credit card statement as attachment on the same day']
       },
       {
-        id: 21, month: '2026-12', phase: 3, category: 'email', dot: 'emerald', highlight: 'emerald',
+        id: 21, month: '2026-12', phase: 4, category: 'email', dot: 'emerald', highlight: 'emerald',
         date: 'Dec 7, 2026',
         action: 'Received email & replied with information',
         topic: 'Email confirming offered compensation payment of GBP 1,295.11 via bank transfer and requesting bank information',
         results: ['Provided bank information on the same day']
       },
       {
-        id: 22, month: '2026-12', phase: 3, category: 'chat', dot: 'amber',
+        id: 22, month: '2026-12', phase: 4, category: 'chat', dot: 'amber',
         date: 'Dec 16, 2026',
         action: 'Chat w/ Support',
         topic: 'Inquired about refund status',
@@ -738,14 +725,14 @@
         ]
       },
       {
-        id: 23, month: '2026-12', phase: 4, category: 'email', dot: 'crimson', highlight: 'crimson',
+        id: 23, month: '2026-12', phase: 5, category: 'email', dot: 'crimson', highlight: 'crimson',
         date: 'Dec 23, 2026',
         action: 'Received email',
         topic: 'Notice that US$1,731.96 in Wallet travel credit was earned (~14 business days to post)',
         results: ['Issued Wallet credit instead of the agreed GBP 1,295.11 bank transfer from Dec 7']
       },
       {
-        id: 24, month: '2026-12', phase: 4, category: 'chat', dot: 'amber',
+        id: 24, month: '2026-12', phase: 5, category: 'chat', dot: 'amber',
         date: 'Dec 23, 2026',
         action: 'Chat w/ Support',
         topic: 'Point out that I am expecting a refund to my credit card or bank account and not as travel credit',
@@ -756,14 +743,14 @@
         ]
       },
       {
-        id: 25, month: '2026-12', phase: 4, category: 'email', dot: 'crimson', highlight: 'crimson', badge: 'New · Dec 24',
+        id: 25, month: '2026-12', phase: 5, category: 'email', dot: 'crimson', highlight: 'crimson', badge: 'New · Dec 24',
         date: 'Dec 24, 2026',
         action: 'Received email',
         topic: '$1,731.96 travel credits added to my account',
         results: []
       },
       {
-        id: 26, month: '2026-12', phase: 4, category: 'email', dot: 'crimson', highlight: 'crimson', badge: 'Latest · Dec 24', isQuote: true,
+        id: 26, month: '2026-12', phase: 5, category: 'email', dot: 'crimson', highlight: 'crimson', badge: 'Latest · Dec 24', isQuote: true,
         date: 'Dec 24, 2026',
         action: 'Received email',
         topic: 'This is to inform you that we raised your concern to our internal team and they are unable to process your request for travel credit to cash credits. We would like to clarify that companies like ours must adapt to changing regulatory standards in the course of the growth of the travel industry in order to ensure that we continue to provide the highest quality of service. By switching to travel credits, we align with these standards and ensure a smooth, secure process for all transactions, which helps us maintain the level of service and security that you rely on.',
@@ -819,6 +806,23 @@
       3: { idle: 'bg-[#fff1f2] border-[#fecaca] text-[#991b1b] dark:bg-rose-950/40 dark:border-rose-800 dark:text-rose-300', date: 'text-[#b91c1c] dark:text-rose-400/80' },
       4: { idle: 'bg-[#eef2ff] border-[#c7d2fe] text-[#3730a3] dark:bg-indigo-950/40 dark:border-indigo-800 dark:text-indigo-300', date: 'text-[#4f46e5] dark:text-indigo-400/80' },
       5: { idle: 'bg-[#dc2626] border-[#dc2626] text-white', date: 'text-white/90' }
+    };
+
+    // Category filter pill definitions (counts sum to 26: 7 chats + 4 calls + 10 emails + 5 actions)
+    const CATEGORIES = [
+      { key: 'all', label: 'All' },
+      { key: 'chat', label: 'Chats' },
+      { key: 'call', label: 'Phone Calls' },
+      { key: 'email', label: 'Emails' },
+      { key: 'action', label: 'Actions & Uploads' }
+    ];
+
+    // Timeline node dot colors matching the escalation strip palette
+    const DOT_COLORS = {
+      booking: 'bg-[#0d9488]',
+      amber: 'bg-[#d97706]',
+      crimson: 'bg-[#dc2626]',
+      emerald: 'bg-[#059669]'
     };
 
     const state = {
